@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-side>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jira Release Management Across Projects | Prime Boards</title>
+    <meta name="description" content="Release management in Jira across projects: a release plan board, a release timeline, release dates on a Gantt chart and a burnup with forecast.">
+    <link rel="canonical" href="https://primeboards.example/jira-release-management.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prime Boards for Jira">
+    <meta property="og:title" content="Jira Release Management Across Projects | Prime Boards">
+    <meta property="og:description" content="Release management in Jira across projects: a release plan board, a release timeline, release dates on a Gantt chart and a burnup with forecast.">
+    <meta property="og:url" content="https://primeboards.example/jira-release-management.html">
+    <meta property="og:image" content="https://primeboards.example/screenshots/release/jira-release-plan-board-multiple-projects-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F7F7F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+
+    <!-- Google Analytics: GA4 tag goes here -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Jira release management across projects: plan, timeline and tracking",
+  "description": "Release management in Jira across projects: a release plan board, a release timeline, release dates on a Gantt chart and a burnup with forecast.",
+  "url": "https://primeboards.example/jira-release-management.html",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "VortexWeb Innovations"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "VortexWeb Innovations"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Prime Boards for Jira",
+    "operatingSystem": "Jira Cloud"
+  },
+  "image": [
+    "https://primeboards.example/screenshots/release/jira-release-plan-board-multiple-projects-og.jpg",
+    "https://primeboards.example/screenshots/release/jira-release-plan-board-multiple-projects.webp",
+    "https://primeboards.example/screenshots/release/jira-release-timeline-gantt.webp",
+    "https://primeboards.example/screenshots/release/jira-gantt-release-markers-release-card.webp",
+    "https://primeboards.example/screenshots/release/jira-release-burnup-forecast.webp"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Prime Boards for Jira",
+      "item": "https://primeboards.example/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Release management",
+      "item": "https://primeboards.example/jira-release-management.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Jira have release management?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every Jira project has a Releases page with its versions, their dates and their progress, and work items join a version through the Fix versions field. It works per project. Prime Boards shows the releases of several projects on one board, as a plan, a timeline and reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a release plan in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Prime Boards, pick the projects, click + after the view tabs and choose Release plan. You get a board with one column per unreleased version and one row per project. Drag a work item to another column to change its fix version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see releases from multiple Jira projects on one timeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Release timeline view shows every release of the search as a row on a month timeline, and any Gantt view can show release markers across projects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I track release progress across projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Charts view has a burnup with forecast, done percent and blockers for the work items of the search, and the Table view sums story points and estimates per release."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I release a version from Prime Boards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Creating, releasing and archiving versions stays on Jira's Releases page. Prime Boards plans and tracks the work items in them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to a work item with several fix versions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the Release plan it appears once, in its earliest release, so nothing is counted twice."
+      }
+    }
+  ]
+}
+</script>
+<script>(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('pb-side')}catch(e){}if(window.matchMedia('(min-width:1280px)').matches&&(s?s==='1':d.hasAttribute('data-side')))d.classList.add('side-open')})()</script>
+<noscript><style>.side{display:block;position:static;width:auto;box-shadow:none}.burger{display:none}.side-open body{padding-left:0}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 24 24"><rect width="24" height="24" rx="2.4" fill="#22252B"/><g transform="translate(1.5 1.5) scale(.875)"><rect x="0" y="0" width="11" height="11" rx="2.6" fill="#FF7A1A"/><rect x="13" y="0" width="11" height="11" rx="2.6" fill="#22C55E"/><rect x="0" y="13" width="11" height="11" rx="2.6" fill="#EC4899"/><rect x="13" y="13" width="11" height="11" rx="2.6" fill="#FACC15"/><rect x="2.5" y="2.5" width="2.5" height="6" rx=".8" fill="#fff"/><rect x="6" y="2.5" width="2.5" height="4" rx=".8" fill="#fff"/><rect x="15" y="3" width="5.5" height="2.2" rx="1.1" fill="#fff"/><rect x="17" y="6" width="5" height="2.2" rx="1.1" fill="#fff"/><path d="M5.5 17 V18.6 H3.2 V20 M5.5 18.6 H7.8 V20" fill="none" stroke="#fff" stroke-width="1"/><rect x="3.75" y="15" width="3.5" height="2.4" rx=".6" fill="#fff"/><rect x="1.8" y="19.6" width="2.8" height="2.4" rx=".6" fill="#fff"/><rect x="6.4" y="19.6" width="2.8" height="2.4" rx=".6" fill="#fff"/><rect x="15" y="19" width="2" height="3" rx=".6" fill="#22252B"/><rect x="17.75" y="17" width="2" height="5" rx=".6" fill="#22252B"/><rect x="20.5" y="15" width="2" height="7" rx=".6" fill="#22252B"/></g></symbol>
+  <!-- view glyphs: the full app icons,
+       drawn in currentColor on a 48 grid and cropped to the glyph area (5..43) so the tile colour comes from .vt / .tiles -->
+  <symbol id="g-board" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="10" width="8" height="28" rx="2"/><rect x="20" y="10" width="8" height="20" rx="2"/><rect x="31" y="10" width="8" height="24" rx="2"/></symbol>
+  <symbol id="g-gantt" viewBox="5 5 38 38" fill="currentColor"><rect x="8" y="10" width="22" height="7" rx="3.5"/><rect x="18" y="21" width="22" height="7" rx="3.5"/><rect x="12" y="32" width="26" height="7" rx="3.5"/></symbol>
+  <symbol id="g-tree" viewBox="5 5 38 38" fill="currentColor"><path d="M24 16V24M24 24H13.5V32M24 24H34.5V32" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="9" width="14" height="9" rx="2"/><rect x="7" y="30" width="13" height="9" rx="2"/><rect x="28" y="30" width="13" height="9" rx="2"/></symbol>
+  <symbol id="g-chart" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="24" width="8" height="15" rx="2"/><rect x="20" y="16" width="8" height="23" rx="2"/><rect x="31" y="9" width="8" height="30" rx="2"/></symbol>
+  <symbol id="g-table" viewBox="5 5 38 38"><rect x="9.25" y="10.25" width="29.5" height="27.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.5 17H38.5M9.5 24H38.5M9.5 31H38.5M18 10.5V37.5M28.5 10.5V37.5" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="g-list" viewBox="5 5 38 38" fill="currentColor"><circle cx="12" cy="14" r="3"/><rect x="18" y="11.5" width="21" height="5" rx="2.5"/><circle cx="12" cy="24" r="3"/><rect x="18" y="21.5" width="21" height="5" rx="2.5"/><circle cx="12" cy="34" r="3"/><rect x="18" y="31.5" width="21" height="5" rx="2.5"/></symbol>
+  <symbol id="g-pie" viewBox="5 5 38 38" fill="currentColor"><path d="M23 25L37 25A14 14 0 1 1 23 11Z"/><path d="M26 22L26 9A13 13 0 0 1 39 22Z"/></symbol>
+  <symbol id="g-line" viewBox="5 5 38 38" fill="currentColor"><path d="M9 38.5H39" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M10 33L18 26L26 28.5L36 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="14" r="3.5"/></symbol>
+  <symbol id="g-dash" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="10" width="16" height="28" rx="2"/><rect x="27" y="10" width="12" height="15" rx="2"/><rect x="27" y="27" width="12" height="11" rx="2"/></symbol>
+  <symbol id="g-issue" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="9" width="6" height="1.9" rx=".95" fill="currentColor"/><rect x="9" y="12.8" width="4.4" height="1.9" rx=".95" fill="currentColor"/></symbol>
+  <symbol id="g-share" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="12" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M9.2 10.9l5.6-2.8M9.2 13.1l5.6 2.8" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="g-lanes" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="4" rx="1.3"/><rect x="5" y="10.5" width="14" height="4" rx="1.3" opacity=".7"/><rect x="5" y="16" width="14" height="3.4" rx="1.3" opacity=".45"/></symbol>
+  <symbol id="g-move" viewBox="0 0 24 24"><path d="M5 12h12m-4.5-4.5L17 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-export" viewBox="0 0 24 24"><path d="M12 4.5v9m-3.6-3.6L12 13.5l3.6-3.6M6 15.5v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- board card for the hero frame -->
+  <symbol id="pc" viewBox="0 0 160 70"><rect width="160" height="70" rx="10"/><rect x="0" y="12" width="3.5" height="46" rx="1.75" fill="currentColor"/><rect x="14" y="13" width="42" height="7" rx="3.5" fill="currentColor" fill-opacity=".6"/><rect x="14" y="29" width="122" height="7" rx="3.5" fill="#8B91A0" fill-opacity=".35"/><rect x="14" y="43" width="84" height="7" rx="3.5" fill="#8B91A0" fill-opacity=".24"/><circle cx="142" cy="53" r="8" fill="currentColor" fill-opacity=".2"/></symbol>
+  <!-- skeletons for screenshot slots (320 x 170). Neutral shapes inherit fill, accents use currentColor -->
+  <symbol id="sk-gantt" viewBox="0 0 320 170"><rect x="14" y="20" width="62" height="7" rx="3.5"/><rect x="14" y="40" width="54" height="7" rx="3.5"/><rect x="14" y="60" width="66" height="7" rx="3.5"/><rect x="14" y="80" width="48" height="7" rx="3.5"/><rect x="14" y="100" width="60" height="7" rx="3.5"/><rect x="14" y="120" width="52" height="7" rx="3.5"/><rect x="96" y="10" width="1" height="150"/><rect x="140" y="10" width="1" height="150"/><rect x="184" y="10" width="1" height="150"/><rect x="228" y="10" width="1" height="150"/><rect x="272" y="10" width="1" height="150"/><rect x="98" y="6" width="94" height="6" rx="3" fill="currentColor" fill-opacity=".3"/><rect x="196" y="6" width="112" height="6" rx="3" fill="currentColor" fill-opacity=".16"/><g fill="currentColor"><rect x="100" y="18" width="58" height="11" rx="5.5"/><rect x="150" y="38" width="50" height="11" rx="5.5" fill-opacity=".7"/><rect x="196" y="58" width="72" height="11" rx="5.5"/><rect x="108" y="78" width="46" height="11" rx="5.5" fill-opacity=".45"/><rect x="164" y="98" width="62" height="11" rx="5.5" fill-opacity=".7"/><rect x="232" y="118" width="62" height="11" rx="5.5"/></g><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M158 23c12 0-12 20-8 20"/><path d="M200 43c12 0-10 20-4 20"/><path d="M226 103c12 0-4 20 6 20"/></g><rect x="214" y="10" width="2" height="150" fill="currentColor"/><circle cx="215" cy="10" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="sk-map" viewBox="0 0 320 170"><rect x="8" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="122" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="236" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="16" y="26" width="58" height="24" rx="7"/><rect x="16" y="120" width="58" height="24" rx="7"/><rect x="130" y="104" width="58" height="24" rx="7"/><rect x="244" y="26" width="58" height="24" rx="7"/><rect x="244" y="120" width="58" height="24" rx="7"/><g fill="currentColor"><rect x="16" y="73" width="58" height="24" rx="7"/><rect x="130" y="44" width="58" height="24" rx="7"/><rect x="244" y="73" width="58" height="24" rx="7"/></g><g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"><path d="M74 38c28 0 28 18 56 18"/><path d="M74 132c28 0 28-16 56-16"/><path d="M188 56c28 0 28-18 56-18"/><path d="M188 116c28 0 28 16 56 16"/></g><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M74 85c28 0 28-29 56-29"/><path d="M188 56c28 0 28 29 56 29"/></g></symbol>
+  <symbol id="sk-table" viewBox="0 0 320 170"><rect x="10" y="10" width="300" height="16" rx="4"/><rect x="10" y="26" width="120" height="134" fill-opacity=".5"/><rect x="10" y="44" width="300" height="1"/><rect x="10" y="62" width="300" height="1"/><rect x="10" y="80" width="300" height="1"/><rect x="10" y="98" width="300" height="1"/><rect x="10" y="116" width="300" height="1"/><rect x="10" y="134" width="300" height="1"/><rect x="60" y="10" width="1" height="150"/><rect x="130" y="10" width="1.5" height="150"/><rect x="190" y="10" width="1" height="150"/><rect x="250" y="10" width="1" height="150"/><rect x="16" y="32" width="36" height="6" rx="3"/><rect x="16" y="50" width="36" height="6" rx="3"/><rect x="16" y="68" width="36" height="6" rx="3"/><rect x="16" y="86" width="36" height="6" rx="3"/><rect x="16" y="104" width="36" height="6" rx="3"/><rect x="16" y="122" width="36" height="6" rx="3"/><rect x="66" y="32" width="56" height="6" rx="3"/><rect x="66" y="50" width="48" height="6" rx="3"/><rect x="66" y="68" width="58" height="6" rx="3"/><rect x="66" y="86" width="44" height="6" rx="3"/><rect x="66" y="104" width="52" height="6" rx="3"/><rect x="66" y="122" width="40" height="6" rx="3"/><rect x="131" y="45" width="179" height="71" fill="currentColor" fill-opacity=".16"/><rect x="131.5" y="45.5" width="178" height="70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 3"/></symbol>
+  <symbol id="sk-chart" viewBox="0 0 320 170"><rect x="10" y="10" width="146" height="76" rx="9"/><rect x="164" y="10" width="146" height="76" rx="9"/><rect x="10" y="94" width="146" height="66" rx="9"/><rect x="164" y="94" width="69" height="66" rx="9"/><rect x="241" y="94" width="69" height="66" rx="9"/><g fill="currentColor"><rect x="24" y="52" width="14" height="24" rx="3"/><rect x="44" y="44" width="14" height="32" rx="3"/><rect x="64" y="48" width="14" height="28" rx="3"/><rect x="84" y="36" width="14" height="40" rx="3"/><rect x="104" y="40" width="14" height="36" rx="3"/><rect x="124" y="30" width="14" height="46" rx="3"/><rect x="176" y="114" width="40" height="16" rx="4"/><rect x="253" y="114" width="30" height="16" rx="4" fill-opacity=".6"/></g><path d="M176 26l130 50" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M176 26l26 8 22 14 24 4 26 14 30 8" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="22" y="106" width="122" height="1"/><rect x="22" y="122" width="122" height="1"/><rect x="22" y="138" width="122" height="1"/><rect x="62" y="104" width="1" height="46"/><rect x="104" y="104" width="1" height="46"/><rect x="70" y="111" width="20" height="6" rx="3" fill="currentColor" fill-opacity=".5"/><rect x="112" y="127" width="20" height="6" rx="3" fill="currentColor" fill-opacity=".8"/></symbol>
+  <symbol id="sk-list" viewBox="0 0 320 170"><g fill="currentColor"><path d="M14 16l5 3-5 3z"/><rect x="24" y="13" width="10" height="10" rx="3"/><path d="M14 98l3 5 3-5z" transform="rotate(-90 17 100)"/><rect x="24" y="95" width="10" height="10" rx="3"/></g><rect x="40" y="15" width="110" height="7" rx="3.5"/><rect x="40" y="97" width="96" height="7" rx="3.5"/><rect x="48" y="35" width="96" height="6" rx="3"/><rect x="48" y="55" width="82" height="6" rx="3"/><rect x="48" y="75" width="104" height="6" rx="3"/><rect x="48" y="117" width="88" height="6" rx="3" fill-opacity=".5"/><rect x="48" y="137" width="74" height="6" rx="3" fill-opacity=".5"/><rect x="30" y="32" width="1.4" height="52" fill="currentColor" fill-opacity=".4"/><g fill="currentColor" fill-opacity=".3"><rect x="200" y="34" width="38" height="8" rx="4"/><rect x="200" y="54" width="38" height="8" rx="4"/><rect x="200" y="74" width="38" height="8" rx="4"/></g><circle cx="258" cy="38" r="5"/><circle cx="258" cy="58" r="5"/><circle cx="258" cy="78" r="5"/><rect x="276" y="35" width="28" height="6" rx="3"/><rect x="276" y="55" width="28" height="6" rx="3"/><rect x="276" y="75" width="28" height="6" rx="3"/><rect x="10" y="29" width="300" height="1"/><rect x="10" y="89" width="300" height="1"/></symbol>
+  <symbol id="sk-issue" viewBox="0 0 320 170"><rect x="14" y="12" width="170" height="11" rx="5.5"/><rect x="14" y="32" width="200" height="6" rx="3"/><rect x="14" y="44" width="182" height="6" rx="3"/><rect x="236" y="12" width="72" height="6" rx="3"/><rect x="236" y="24" width="56" height="6" rx="3"/><rect x="236" y="36" width="64" height="6" rx="3"/><rect x="12" y="62" width="296" height="98" rx="10" fill="currentColor" fill-opacity=".08"/><rect x="12.5" y="62.5" width="295" height="97" rx="10" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="24" y="72" width="70" height="7" rx="3.5" fill="currentColor" fill-opacity=".6"/><rect x="34" y="94" width="58" height="22" rx="6" fill="currentColor"/><rect x="132" y="94" width="58" height="22" rx="6"/><rect x="132" y="126" width="58" height="22" rx="6"/><rect x="230" y="110" width="58" height="22" rx="6" fill="currentColor" fill-opacity=".6"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M92 105h40"/><path d="M92 105c20 0 20 32 40 32"/><path d="M190 105c20 0 20 16 40 16"/></g></symbol>
+  <symbol id="sk-share" viewBox="0 0 320 170"><rect x="14" y="14" width="150" height="20" rx="6"/><rect x="14" y="40" width="150" height="20" rx="6"/><rect x="14" y="66" width="150" height="20" rx="6"/><rect x="14" y="92" width="150" height="20" rx="6"/><g fill="currentColor"><rect x="20" y="19" width="10" height="10" rx="3"/><rect x="20" y="45" width="10" height="10" rx="3" fill-opacity=".6"/><rect x="20" y="71" width="10" height="10" rx="3" fill-opacity=".6"/><rect x="20" y="97" width="10" height="10" rx="3" fill-opacity=".6"/></g><rect x="148" y="30" width="160" height="124" rx="12" fill="currentColor" fill-opacity=".14"/><rect x="148.5" y="30.5" width="159" height="123" rx="12" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="162" y="44" width="80" height="8" rx="4" fill="currentColor" fill-opacity=".7"/><rect x="162" y="64" width="40" height="6" rx="3"/><rect x="162" y="76" width="132" height="16" rx="5"/><rect x="162" y="100" width="40" height="6" rx="3"/><rect x="162" y="112" width="132" height="16" rx="5"/><rect x="246" y="134" width="48" height="12" rx="6" fill="currentColor"/></symbol>
+  <symbol id="sk-swim" viewBox="0 0 320 170"><rect x="74" y="10" width="72" height="10" rx="5"/><rect x="156" y="10" width="72" height="10" rx="5"/><rect x="238" y="10" width="72" height="10" rx="5"/><rect x="10" y="32" width="54" height="7" rx="3.5"/><rect x="10" y="80" width="54" height="7" rx="3.5"/><rect x="10" y="128" width="54" height="7" rx="3.5"/><rect x="10" y="74" width="300" height="1"/><rect x="10" y="122" width="300" height="1"/><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"><rect x="76.5" y="28.5" width="67" height="40" rx="6"/><rect x="158.5" y="76.5" width="67" height="40" rx="6"/><rect x="240.5" y="124.5" width="67" height="40" rx="6"/></g><g fill="currentColor" fill-opacity=".55"><rect x="82" y="36" width="56" height="12" rx="4"/><rect x="82" y="52" width="56" height="12" rx="4"/><rect x="164" y="84" width="56" height="12" rx="4"/><rect x="164" y="100" width="56" height="12" rx="4"/><rect x="246" y="132" width="56" height="12" rx="4"/><rect x="246" y="148" width="56" height="12" rx="4"/></g><rect x="160" y="34" width="62" height="14" rx="4"/><rect x="242" y="34" width="62" height="14" rx="4"/><rect x="78" y="84" width="62" height="14" rx="4"/><rect x="242" y="84" width="62" height="14" rx="4"/><rect x="78" y="132" width="62" height="14" rx="4"/></symbol>
+  <symbol id="sk-drag" viewBox="0 0 320 170"><rect x="14" y="10" width="140" height="150" rx="10" fill-opacity=".6"/><rect x="166" y="10" width="140" height="150" rx="10" fill-opacity=".6"/><rect x="166.5" y="10.5" width="139" height="149" rx="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="24" y="20" width="54" height="7" rx="3.5"/><rect x="176" y="20" width="54" height="7" rx="3.5"/><rect x="24" y="38" width="120" height="14" rx="4"/><rect x="24" y="130" width="120" height="14" rx="4"/><rect x="176" y="38" width="120" height="14" rx="4"/><g transform="translate(70 62) rotate(-3)"><rect width="128" height="62" rx="8" fill="currentColor" fill-opacity=".18"/><rect x=".5" y=".5" width="127" height="61" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="7" width="70" height="8" rx="4" fill="currentColor"/><g fill="currentColor" fill-opacity=".55"><rect x="8" y="22" width="26" height="14" rx="3"/><rect x="38" y="22" width="26" height="14" rx="3"/><rect x="68" y="22" width="26" height="14" rx="3"/><rect x="98" y="22" width="22" height="14" rx="3"/><rect x="8" y="40" width="26" height="14" rx="3"/><rect x="38" y="40" width="26" height="14" rx="3"/><rect x="68" y="40" width="26" height="14" rx="3"/><rect x="98" y="40" width="22" height="14" rx="3"/></g></g><path d="M142 72l9 22 3-9 9-3z" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="sk-export" viewBox="0 0 320 170"><rect x="10" y="10" width="190" height="150" rx="10"/><rect x="22" y="22" width="80" height="8" rx="4" fill="currentColor" fill-opacity=".6"/><path d="M26 136L186 54" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M26 140l30-8 26-14 24-4 26-16 24-6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M26 58h160" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/><rect x="186" y="34" width="122" height="104" rx="10" fill="currentColor" fill-opacity=".14"/><rect x="186.5" y="34.5" width="121" height="103" rx="10" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="194" y="44" width="106" height="20" rx="5" fill="currentColor" fill-opacity=".5"/><rect x="202" y="51" width="30" height="6" rx="3"/><rect x="202" y="75" width="30" height="6" rx="3"/><rect x="202" y="97" width="34" height="6" rx="3"/><rect x="202" y="119" width="28" height="6" rx="3"/></symbol>
+  <symbol id="sk-cards" viewBox="0 0 320 170"><rect x="10" y="10" width="96" height="10" rx="5"/><rect x="112" y="10" width="96" height="10" rx="5"/><rect x="214" y="10" width="96" height="10" rx="5"/><g fill="currentColor" fill-opacity=".5"><rect x="10" y="28" width="96" height="34" rx="6"/><rect x="112" y="28" width="96" height="34" rx="6"/><rect x="214" y="28" width="96" height="34" rx="6"/></g><rect x="10" y="68" width="96" height="34" rx="6"/><rect x="112" y="68" width="96" height="34" rx="6"/><rect x="10" y="108" width="96" height="34" rx="6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="site">
+    <div class="wrap bar">
+        <button type="button" class="burger" aria-controls="side" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+        <a class="brand" href="./" aria-label="Prime Boards for Jira, home"><svg aria-hidden="true"><use href="#logo"/></svg>Prime Boards <small>for Jira</small></a>
+        <div class="bar-end">
+            <a class="ask" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Ask your admin</a>
+            <a class="btn btn-primary btn-sm" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=release" target="_blank" rel="noopener">Try free</a>
+        </div>
+    </div>
+</header>
+
+<nav class="side" id="side" aria-label="All pages">
+    <div class="side-sec">
+        <p class="side-h">Views</p>
+        <ul><li><a href="jira-gantt-chart.html"><span class="vt sm c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span><span>Gantt chart in Jira</span></a></li><li><a href="jira-dependency-map.html"><span class="vt sm c-p"><svg aria-hidden="true"><use href="#g-tree"/></svg></span><span>Dependency map in Jira</span></a></li><li><a href="jira-scrum-kanban-board-multiple-projects.html"><span class="vt sm c-o"><svg aria-hidden="true"><use href="#g-board"/></svg></span><span>Scrum &amp; Kanban boards</span></a></li><li><a href="jira-spreadsheet-excel.html"><span class="vt sm c-y"><svg aria-hidden="true"><use href="#g-table"/></svg></span><span>Spreadsheet &amp; Excel</span></a></li><li><a href="jira-list-view-hierarchy.html"><span class="vt sm c-p"><svg aria-hidden="true"><use href="#g-list"/></svg></span><span>List view &amp; hierarchy</span></a></li><li><a href="jira-reports-and-charts.html"><span class="vt sm c-y"><svg aria-hidden="true"><use href="#g-chart"/></svg></span><span>Reports &amp; charts</span></a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Templates</p>
+        <a class="side-all" href="jira-view-templates.html"><span>All view templates<small>See every template on one page</small></span><b aria-hidden="true">&rarr;</b></a>
+        <ul><li><a href="jira-roadmap-multiple-projects.html">Roadmap across projects</a></li><li><a href="jira-release-management.html" aria-current="page">Release management</a></li><li><a href="jira-program-board-pi-planning.html">Program board &amp; PI planning</a></li><li><a href="jira-story-map.html">Story map</a></li><li><a href="jira-portfolio-management-multiple-projects.html">Portfolio &amp; multiple projects</a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Features</p>
+        <ul><li><a href="jira-bulk-edit.html">Bulk edit &amp; mass update</a></li><li><a href="jira-sum-story-points.html">Sum story points</a></li></ul>
+    </div>
+    <div class="side-sec legal">
+        <p class="side-h">Help and legal</p>
+        <ul><li><a href="open-prime-boards-in-jira.html">Where to open</a></li><li><a href="support.html">Support</a></li><li><a href="privacy_policy.html">Privacy Policy</a></li><li><a href="terms_of_use.html">Terms of use</a></li></ul>
+    </div>
+    <div class="side-cta"><a class="btn btn-primary btn-sm" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=release" target="_blank" rel="noopener">Try free on Atlassian Marketplace</a><a class="ask-m" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Not a Jira admin? Ask your admin</a></div>
+</nav>
+
+<main id="main">
+<section class="hero t-hero" aria-labelledby="h1"><div class="wrap t-grid"><div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Prime Boards</a></li><li aria-current="page">Release management</li></ol></nav><p class="pill"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span><span>In the app: the <b>Release plan</b> and <b>Release timeline</b> views</span></p><h1 id="h1">Jira release management across projects: plan, timeline and tracking</h1><p class="lead"><b>Prime Boards shows the releases of several Jira projects on one board</b>: a release plan to decide the scope, a release timeline for the dates, and a burnup that tells whether the release will ship on time.</p><div class="ctas"><a class="btn btn-primary" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=release" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#logo"/></svg>Try Prime Boards free on Atlassian Marketplace</a><a class="btn btn-glass" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Not a Jira admin? Ask your admin to install it</a></div><ul class="trust"><li><span class="vt c-g"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Free trial</li><li><span class="vt c-o"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Any Jira Cloud plan</li><li><span class="vt c-p"><svg aria-hidden="true"><use href="#g-check"/></svg></span>No setup</li><li><span class="vt c-y"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Built on Atlassian Forge, data stays in Atlassian</li></ul></div><nav class="toc" aria-labelledby="toc-h"><p class="toc-h" id="toc-h">On this page</p><ol><li><a href="#how-to-manage-releases-in-jira">How do you manage releases in Jira?</a></li><li><a href="#plan-the-scope-of-a-release">Plan the scope of a release</a></li><li><a href="#track-a-release">Track a release</a></li><li><a href="#related">Related</a></li><li><a href="#faq-h">Frequently asked questions</a></li></ol></nav></div></section><section class="sec t-sec" aria-labelledby="how-to-manage-releases-in-jira"><div class="wrap t-split"><h2 id="how-to-manage-releases-in-jira">How do you manage releases in Jira?</h2><div class="prose"><p>In Jira a release is a <b>version</b> of a project: it has a start date and a release date, and work items join it through the <b>Fix versions</b> field. Each project has a Releases page with the progress of every version, and Jira's Timeline marks the release dates of that project.</p><p><b>What Prime Boards adds:</b> the releases of several projects on one board. A release plan to decide the scope, a release timeline to see the dates, release markers on the Gantt chart, and reports that track what is left, all on the same search and on any Jira Cloud plan.</p></div></div></section><div class="wrap feats"><div class="duo"><article class="feat c-o"><figure class="shot c-o" data-shot="RL01" data-kind="webp" data-file="screenshots/release/jira-release-plan-board-multiple-projects.webp" data-alt="Jira release plan board with releases as columns and teams as rows"><div class="shot-bar"><span class="vt c-o"><svg aria-hidden="true"><use href="#g-board"/></svg></span>Cards · Release plan</div><img src="screenshots/release/jira-release-plan-board-multiple-projects-1280.webp" srcset="screenshots/release/jira-release-plan-board-multiple-projects-1280.webp 1280w, screenshots/release/jira-release-plan-board-multiple-projects.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Jira release plan board with releases as columns and teams as rows" width="1280" height="800" class="screenshot" fetchpriority="high" decoding="async" data-full="screenshots/release/jira-release-plan-board-multiple-projects.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Jira release plan board with releases as columns and teams as rows"></figure><h3><span class="vt c-o"><svg aria-hidden="true"><use href="#g-board"/></svg></span>Release plan board</h3><p class="ls">Releases as columns, projects as rows: drag a work item to another release</p></article><article class="feat c-g"><figure class="shot c-g" data-shot="RL02" data-kind="webp" data-file="screenshots/release/jira-release-timeline-gantt.webp" data-alt="Jira release timeline: releases as rows on a month Gantt chart"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt · Release timeline</div><img src="screenshots/release/jira-release-timeline-gantt-1280.webp" srcset="screenshots/release/jira-release-timeline-gantt-1280.webp 1280w, screenshots/release/jira-release-timeline-gantt.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Jira release timeline: releases as rows on a month Gantt chart" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/release/jira-release-timeline-gantt.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Jira release timeline: releases as rows on a month Gantt chart"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Release timeline</h3><p class="ls">Each release as a row on a month timeline, with the work planned into it</p></article></div></div><section class="sec t-sec" aria-labelledby="plan-the-scope-of-a-release"><div class="wrap t-split"><h2 id="plan-the-scope-of-a-release">Plan the scope of a release</h2><div class="prose"><p>The <b>Release plan</b> is a ready-made view: a board with one column per unreleased version and one row per project.</p><ol><li><b>Pick the work.</b> Choose the projects, or the releases themselves, from lists. A saved filter or JQL works too.</li><li><b>Add the view.</b> Click <b>+</b> after the view tabs and pick <b>Release plan</b> in the Cards group.</li><li><b>Move the scope.</b> Drag a card to another release column. A dialog shows the change, and the Fix version is updated in Jira after you confirm.</li><li><b>Move many at once.</b> Drag a whole group or cell to move every work item in it.</li></ol><p>A work item with several fix versions appears once, in its earliest release. Rows and columns can be any other field: swap the projects for teams or epics from the view bar.</p></div></div></section><div class="wrap feats"><div class="duo tint"><article class="feat c-g"><figure class="shot c-g" data-shot="RL03" data-kind="webp" data-file="screenshots/release/jira-gantt-release-markers-release-card.webp" data-alt="Release markers on a Jira Gantt chart with the release card open"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/release/jira-gantt-release-markers-release-card-1280.webp" srcset="screenshots/release/jira-gantt-release-markers-release-card-1280.webp 1280w, screenshots/release/jira-gantt-release-markers-release-card.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Release markers on a Jira Gantt chart with the release card open" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/release/jira-gantt-release-markers-release-card.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Release markers on a Jira Gantt chart with the release card open"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Release dates on the Gantt chart</h3><p class="ls">A marker per release across the timeline; click it for the release card</p></article><article class="feat c-y"><figure class="shot c-y" data-shot="RL04" data-kind="webp" data-file="screenshots/release/jira-release-burnup-forecast.webp" data-alt="Jira release burnup chart with a forecast line and release KPI cards"><div class="shot-bar"><span class="vt c-y"><svg aria-hidden="true"><use href="#g-chart"/></svg></span>Charts</div><img src="screenshots/release/jira-release-burnup-forecast-1280.webp" srcset="screenshots/release/jira-release-burnup-forecast-1280.webp 1280w, screenshots/release/jira-release-burnup-forecast.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Jira release burnup chart with a forecast line and release KPI cards" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/release/jira-release-burnup-forecast.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Jira release burnup chart with a forecast line and release KPI cards"></figure><h3><span class="vt c-y"><svg aria-hidden="true"><use href="#g-chart"/></svg></span>Release tracking and reports</h3><p class="ls">Burnup with forecast, done percent and blockers for the release</p></article></div></div><section class="sec t-sec" aria-labelledby="track-a-release"><div class="wrap t-split"><h2 id="track-a-release">Track a release: which view answers what</h2><div class="prose"><div class="tbl"><table><thead><tr><th>Question</th><th>View</th><th>How</th></tr></thead><tbody><tr><td>What is in the release?</td><td>Release plan (Cards)</td><td>One column per release, one row per project</td></tr><tr><td>When does each release ship?</td><td>Release timeline (Gantt)</td><td>Releases as rows by month; release markers on any Gantt view</td></tr><tr><td>Will it ship on time?</td><td>Charts</td><td>Burnup with forecast, done percent, remaining work</td></tr><tr><td>What is in the way?</td><td>Dependency map</td><td>The blocking chain and the critical path of the release</td></tr><tr><td>How much work is in it?</td><td>Table or List</td><td>Rows grouped by Fix versions, with the sum of story points and estimates per release</td></tr></tbody></table></div><p>Every view exports to PNG or PDF for the release meeting; tables export to Excel.</p></div></div></section>
+<section class="sec t-sec" aria-labelledby="related"><div class="wrap t-split"><h2 id="related">Related</h2><div class="prose"><p><a href="jira-roadmap-multiple-projects.html">Roadmap across projects</a> · <a href="jira-gantt-chart.html">Gantt chart in Jira</a> · <a href="jira-story-map.html">story map by release</a> · <a href="jira-reports-and-charts.html">burnup and other reports</a> · <a href="jira-view-templates.html">all view templates</a></p></div></div></section>
+<section class="sec" aria-labelledby="faq-h"><div class="wrap"><div class="faq-head"><h2 id="faq-h">Frequently asked questions</h2></div><div class="faq"><div class="qa"><h3>Does Jira have release management?</h3><p>Yes. Every Jira project has a Releases page with its versions, their dates and their progress, and work items join a version through the Fix versions field. It works per project. Prime Boards shows the releases of several projects on one board, as a plan, a timeline and reports.</p></div><div class="qa"><h3>How do I create a release plan in Jira?</h3><p>In Prime Boards, pick the projects, click + after the view tabs and choose Release plan. You get a board with one column per unreleased version and one row per project. Drag a work item to another column to change its fix version.</p></div><div class="qa"><h3>Can I see releases from multiple Jira projects on one timeline?</h3><p>Yes. The Release timeline view shows every release of the search as a row on a month timeline, and any Gantt view can show release markers across projects.</p></div><div class="qa"><h3>Can I track release progress across projects?</h3><p>Yes. The Charts view has a burnup with forecast, done percent and blockers for the work items of the search, and the Table view sums story points and estimates per release.</p></div><div class="qa"><h3>Can I release a version from Prime Boards?</h3><p>No. Creating, releasing and archiving versions stays on Jira's Releases page. Prime Boards plans and tracks the work items in them.</p></div><div class="qa"><h3>What happens to a work item with several fix versions?</h3><p>On the Release plan it appears once, in its earliest release, so nothing is counted twice.</p></div></div></div></section>
+<section aria-labelledby="cta-h"><div class="wrap"><div class="closing"><div><h2 id="cta-h">Try it on your Jira</h2><a class="btn btn-primary" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=release-bottom" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#logo"/></svg>Try Prime Boards free on Atlassian Marketplace</a><ul class="trust"><li><span class="vt c-g"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Free trial</li><li><span class="vt c-o"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Any Jira Cloud plan</li><li><span class="vt c-p"><svg aria-hidden="true"><use href="#g-check"/></svg></span>No setup</li><li><span class="vt c-y"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Built on Atlassian Forge, data stays in Atlassian</li></ul><p class="ask-p">Not a Jira admin? <a href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Ask your admin to install it</a>.</p></div><div class="tiles" aria-hidden="true"><span class="c-o"><svg><use href="#g-board"/></svg></span><span class="c-g"><svg><use href="#g-gantt"/></svg></span><span class="c-p"><svg><use href="#g-tree"/></svg></span><span class="c-y"><svg><use href="#g-chart"/></svg></span><span class="c-v"><svg><use href="#g-table"/></svg></span><span class="c-c"><svg><use href="#g-list"/></svg></span><span class="c-r"><svg><use href="#g-pie"/></svg></span><span class="c-l"><svg><use href="#g-line"/></svg></span><span class="c-a"><svg><use href="#g-dash"/></svg></span></div></div></div></section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-grid">
+        <div>
+            <a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg>Prime Boards <small>for Jira</small></a>
+            <p>&copy; 2026 VortexWeb Innovations. All rights reserved.</p>
+            <p>Jira, Jira Service Management and Atlassian are trademarks of Atlassian Pty Ltd. Prime Boards is an independent app on the Atlassian Marketplace and is not affiliated with or endorsed by Atlassian.</p>
+        </div>
+        <nav aria-labelledby="f-views">
+            <h2 id="f-views">Views and features</h2>
+            <ul><li><a href="jira-gantt-chart.html">Gantt chart in Jira</a></li><li><a href="jira-dependency-map.html">Dependency map in Jira</a></li><li><a href="jira-scrum-kanban-board-multiple-projects.html">Scrum &amp; Kanban boards</a></li><li><a href="jira-bulk-edit.html">Bulk edit &amp; mass update</a></li><li><a href="jira-spreadsheet-excel.html">Spreadsheet &amp; Excel</a></li><li><a href="jira-reports-and-charts.html">Reports &amp; charts</a></li><li><a href="jira-list-view-hierarchy.html">List view &amp; hierarchy</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-plans">
+            <h2 id="f-plans">Plans and templates</h2>
+            <ul><li><a href="jira-roadmap-multiple-projects.html">Roadmap across projects</a></li><li><a href="jira-release-management.html" aria-current="page">Release management</a></li><li><a href="jira-program-board-pi-planning.html">Program board &amp; PI planning</a></li><li><a href="jira-story-map.html">Story map</a></li><li><a href="jira-sum-story-points.html">Sum story points</a></li><li><a href="jira-view-templates.html">View templates</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-more">
+            <h2 id="f-more">Product and help</h2>
+            <ul><li><a href="open-prime-boards-in-jira.html">Where to open</a></li><li><a href="jira-portfolio-management-multiple-projects.html">Portfolio &amp; multiple projects</a></li><li><a href="support.html">Support</a></li><li><a href="privacy_policy.html">Privacy</a></li><li><a href="terms_of_use.html">Terms</a></li><li><a href="mailto:vortext.web.innovations@gmail.com?subject=Prime%20Boards">vortext.web.innovations@gmail.com</a></li></ul>
+        </nav>
+    </div>
+</footer>
+
+<script>
+(function(){
+  // Left menu: the three-line button opens and closes it.
+  var root = document.documentElement, burger = document.querySelector('.burger'), side = document.getElementById('side');
+  if (burger && side) {
+    var wide = window.matchMedia('(min-width:1280px)');
+    var sync = function(){ burger.setAttribute('aria-expanded', root.classList.contains('side-open')); };
+    var close = function(){ root.classList.remove('side-open'); sync(); };
+    sync();
+    burger.addEventListener('click', function(){
+      var on = root.classList.toggle('side-open');
+      // On wide screens the choice is kept for the rest of the visit.
+      if (wide.matches) { try { sessionStorage.setItem('pb-side', on ? '1' : '0'); } catch (e) {} }
+      sync();
+    });
+    // On narrower screens the menu lies over the page: Escape or a click outside closes it.
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !wide.matches && root.classList.contains('side-open')) { close(); burger.focus(); }
+    });
+    document.addEventListener('click', function(e){
+      if (!wide.matches && root.classList.contains('side-open') && !side.contains(e.target) && !burger.contains(e.target)) close();
+    });
+    wide.addEventListener('change', function(){ if (!wide.matches) close(); });
+  }
+  // Pause the "one search, every view" animation while it is off screen.
+  var flow = document.getElementById('flow');
+  if (flow && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ flow.classList.toggle('paused', !en.isIntersecting); });
+    }).observe(flow);
+  }
+})();
+</script>
+<script>
+// Screenshots open full size in a slider (PhotoSwipe): click or Enter on a picture, then arrows, swipe or the keyboard.
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll('img.screenshot'));
+  if (!imgs.length) return;
+  var lb = null, loading = false, wanted = -1;
+  function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.body.appendChild(s); }
+  function boot(cb) {
+    if (lb) return cb();
+    if (loading) return;
+    loading = true;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'photo/photoswipe.css'; document.head.appendChild(css);
+    load('photo/umd/photoswipe.umd.min.js', function () {
+      load('photo/umd/photoswipe-lightbox.umd.min.js', function () {
+        lb = new PhotoSwipeLightbox({
+          pswpModule: PhotoSwipe, bgOpacity: .92, padding: {top: 56, bottom: 64, left: 16, right: 16}, wheelToZoom: true,
+          dataSource: imgs.map(function (img) {
+            return {src: img.getAttribute('data-full') || img.currentSrc || img.src, msrc: img.currentSrc || img.src,
+              width: +img.getAttribute('data-w') || img.naturalWidth, height: +img.getAttribute('data-h') || img.naturalHeight,
+              alt: img.alt, element: img};
+          })
+        });
+        lb.addFilter('thumbEl', function (thumb, data) { return data.element || thumb; });
+        lb.addFilter('placeholderSrc', function (src, slide) { return slide.data.msrc || src; });
+        lb.on('uiRegister', function () {
+          lb.pswp.ui.registerElement({name: 'cap', order: 9, isButton: false, appendTo: 'root', onInit: function (el, pswp) {
+            el.className = 'pswp-cap';
+            pswp.on('change', function () { el.textContent = pswp.currSlide.data.alt || ''; });
+          }});
+        });
+        lb.init();
+        cb();
+      });
+    });
+  }
+  function open(i) { wanted = i; boot(function () { lb.loadAndOpen(wanted); }); }
+  imgs.forEach(function (img, i) {
+    img.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  // Have the slider ready before the first click.
+  window.addEventListener('load', function () { setTimeout(function () { boot(function () {}); }, 1200); });
+})();
+</script>
+</body>
+</html>

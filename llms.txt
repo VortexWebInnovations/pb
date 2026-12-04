@@ -1,0 +1,54 @@
+# Prime Boards for Jira
+
+> Jira Cloud app by VortexWeb Innovations: Gantt chart, dependency map, Scrum & Kanban boards, spreadsheet & reports across projects. Portfolio planning on any Jira plan. One search, every view: pick projects, Jira boards, sprints, releases or any other field (custom fields included) from dropdown lists, or use a saved filter or JQL, and see the same work items as Scrum and Kanban boards, a dependency map, a Gantt chart, a spreadsheet-style table, a list and reports. The search and its views are saved as a board, shared by Jira group, project or link.
+
+Terms used by the app:
+- Board: one saved search plus its views (for example one per release, team or program). Not the same as a Jira board; one Prime Boards board can cover several Jira boards, projects and sprints.
+- View names in the app: Cards (Scrum and Kanban boards), Dependency map, Gantt, Table (spreadsheet), List (hierarchy tree), Charts (reports). Views are tabs of a board; a board can hold several views of the same type.
+- View template: a view set up in advance for one job, added from the "+" after the view tabs. It never changes the search and is an ordinary view afterwards.
+- Search: dropdowns for projects, Jira boards, sprints, releases, statuses and any other field; a JQL switch for typed queries. No JQL knowledge is needed.
+
+Key facts:
+- Views: Cards (Scrum and Kanban boards with columns and swimlanes from any field), Dependency map (with critical path), Gantt (sprints, releases, custom milestones, dependencies, auto schedule with draft dates), Table (Excel-style selection, paste from Excel into Jira, undo, XLSX/CSV/TSV export), List (hierarchy tree, rank drag), Charts (velocity, sprint burndown, burnup with forecast, sprint health, blockers, created vs resolved, parent progress, lead time, aging, pivot tables, KPI number cards).
+- View templates (ready-made views), by the view they are built on:
+  - Cards: Story map (epics as columns, releases as rows), Team board (statuses × people), Program board (sprints × teams with dependency lines, for PI planning), Release plan (releases × projects), Deadlines (weeks × people by due date).
+  - Dependency map: Team dependencies (one lane per team, linked work items only), Blocker map (only "blocks" links), Dependency levels (columns start now, next, later, by open blockers).
+  - Gantt: Roadmap (every epic as one bar by month, release markers), Release timeline (releases as rows), Portfolio timeline (epics with story point and estimate totals next to the bars).
+  - Table: Portfolio (epics and work items with totals, progress and a total row). List: Team load (story points and estimates per person).
+  - Charts: Sprint report (sprint health, burndown, velocity, done percent, blockers over every team), Health check (a status report: overdue, due soon, blocked, flagged, unassigned, stale, unestimated).
+- Totals: in the Table, List and Gantt grid every group row shows a summary of its work items per column (sum of story points, estimates and number fields; average, min, max or count on request; rolled-up progress; earliest and latest date), and a total row closes the view. This answers "how to sum story points in Jira" per epic, sprint, assignee or release.
+- Roadmap: Jira's own roadmap is the Timeline of one project or Jira board; Prime Boards' Roadmap view covers many projects on one timeline.
+- Release management: versions are created and released on Jira's Releases page; Prime Boards plans and tracks the work in them across projects (Release plan, Release timeline, release markers on the Gantt, burnup with forecast).
+- Works across projects on every Jira Cloud plan (Free, Standard, Premium, Enterprise).
+- Bulk edit: drag a whole group, swimlane or cell to change sprint, team, release or status for all its work items (review dialog, add or replace for multi-value fields); paste a different value per work item from Excel; clear a range with undo; apply rescheduled dates in one go; open Jira's bulk edit with any group selected.
+- Cross-team dependencies: the Cross connections quick filter keeps only the work items linked across a boundary: a team, a project, any other field (custom fields included) or a hierarchy level such as Epic. It answers the program question "what do other teams owe us?" and lays the dependency map and the Scrum / Kanban boards out with one swimlane per team.
+- Who it is for: release and delivery managers, Scrum masters and team leads, program and portfolio managers, product owners, ops and service leads; Jira admins get no setup and no new fields.
+- Exports: every view to PNG or PDF; charts also to XLSX / CSV, the dependency map also to SVG, grids and lists to XLSX / CSV / TSV.
+- Large searches: a search loads the first few hundred matching work items, shows about how many match and adds the next batch with Load more.
+- Jira Product Discovery: ideas load like other work items (fields such as Impact, Effort, Roadmap) next to the delivery epics that implement them.
+- Opens from the Apps menu, project sidebar, issue view, issue search, Jira boards, backlogs, sprints and Jira Service Management queues.
+- Reads and writes with each user's own Jira permissions; writes only on an explicit user action.
+- Built on Atlassian Forge; sends no data outside Atlassian. Jira Cloud only (no Data Center).
+- Not included: capacity / resource and workload planning, SAFe ceremonies (PI objectives, confidence votes), creating or releasing versions, a calendar view, time tracking, Jira dashboard gadgets, time-in-status and cumulative flow reports.
+
+## Pages
+- [Home](https://primeboards.example/): overview: one search picked from lists, every view (Cards, Dependency map, Gantt, Table, List, Charts), saved boards, FAQ
+- [Where to open](https://primeboards.example/open-prime-boards-in-jira.html): issue view, issue search, board, backlog, sprint, Apps menu, project page, JSM queue
+- [Gantt chart in Jira](https://primeboards.example/jira-gantt-chart.html): Jira's Timeline, then a cross-project Gantt chart with dependencies, milestones and critical path
+- [Dependencies in Jira](https://primeboards.example/jira-dependency-map.html): issue links and Timeline, then a cross-project dependency map with critical path and a filter for cross-team links only
+- [Scrum & Kanban boards](https://primeboards.example/jira-scrum-kanban-board-multiple-projects.html): multi-project boards, custom swimlanes, team board by assignee, deadlines by week
+- [Bulk edit & mass update](https://primeboards.example/jira-bulk-edit.html): Jira bulk change, then mass updates by drag and drop, paste from Excel and bulk edit of any group
+- [Spreadsheet & Excel](https://primeboards.example/jira-spreadsheet-excel.html): paste from Excel into Jira, undo, export to XLSX / CSV
+- [Reports & charts](https://primeboards.example/jira-reports-and-charts.html): velocity, burndown, burnup, created vs resolved, pivot tables, KPI cards
+- [List view & hierarchy](https://primeboards.example/jira-list-view-hierarchy.html): tree view of the issue hierarchy, grouping, rank drag
+- [Portfolio & multiple projects](https://primeboards.example/jira-portfolio-management-multiple-projects.html): one board over many projects: roadmap by team, cross-team dependencies, program status
+- [Roadmap across projects](https://primeboards.example/jira-roadmap-multiple-projects.html): how to create a roadmap in Jira for multiple projects: epics by month, releases, dependencies
+- [Release management](https://primeboards.example/jira-release-management.html): release plan board, release timeline and release tracking across projects
+- [Program board & PI planning](https://primeboards.example/jira-program-board-pi-planning.html): sprints × teams with cross-team dependency lines
+- [Story map](https://primeboards.example/jira-story-map.html): user story mapping in Jira: epics as columns, releases or sprints as rows
+- [Sum story points](https://primeboards.example/jira-sum-story-points.html): how to sum story points in Jira per epic, sprint, assignee or release
+- [View templates](https://primeboards.example/jira-view-templates.html): every ready-made view, what it is built on and what it opens with
+- [Support](https://primeboards.example/support.html): service desk and email
+- [Privacy Policy](https://primeboards.example/privacy_policy.html): data handling
+- [Terms of use](https://primeboards.example/terms_of_use.html): license terms
+- [Atlassian Marketplace listing](https://marketplace.atlassian.com/search?query=Prime%20Boards)

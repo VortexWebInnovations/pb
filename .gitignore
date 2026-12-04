@@ -1,0 +1,15 @@
+# Internal notes (not part of the published site)
+/README.md
+/SCREENSHOTS.md
+
+# Screenshot tooling and design drafts (kept on disk only)
+/tools/
+/design-options/
+
+# IDE and tool folders
+.idea/
+.claude/
+.vscode/
+
+# macOS
+.DS_Store
