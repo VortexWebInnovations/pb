@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-side>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Milestones in Jira: How to Create and Track Them | Prime Boards</title>
+    <meta name="description" content="How to create milestones in Jira with releases, sprints or a milestone work type, and how Prime Boards shows sprints, releases and your own milestones on one Gantt chart across projects.">
+    <link rel="canonical" href="https://primeboards.example/jira-milestones.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prime Boards for Jira">
+    <meta property="og:title" content="Milestones in Jira: How to Create and Track Them | Prime Boards">
+    <meta property="og:description" content="How to create milestones in Jira with releases, sprints or a milestone work type, and how Prime Boards shows sprints, releases and your own milestones on one Gantt chart across projects.">
+    <meta property="og:url" content="https://primeboards.example/jira-milestones.html">
+    <meta property="og:image" content="https://primeboards.example/screenshots/milestones/jira-milestones-gantt-chart-og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F7F7F9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="text/plain" title="LLM summary" href="llms.txt">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+
+    <!-- Google Analytics: GA4 tag goes here -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Milestones in Jira: how to create them and see them on a timeline",
+  "description": "How to create milestones in Jira with releases, sprints or a milestone work type, and how Prime Boards shows sprints, releases and your own milestones on one Gantt chart across projects.",
+  "url": "https://primeboards.example/jira-milestones.html",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "VortexWeb Innovations"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "VortexWeb Innovations"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Prime Boards for Jira",
+    "operatingSystem": "Jira Cloud"
+  },
+  "image": [
+    "https://primeboards.example/screenshots/milestones/jira-milestones-gantt-chart-og.jpg",
+    "https://primeboards.example/screenshots/milestones/jira-milestones-gantt-chart.webp",
+    "https://primeboards.example/screenshots/milestones/jira-milestones-editor-dates-colors.webp",
+    "https://primeboards.example/screenshots/milestones/jira-milestone-highlight-work-items.webp",
+    "https://primeboards.example/screenshots/milestones/jira-sprints-releases-timeline-two-projects.webp",
+    "https://primeboards.example/screenshots/milestones/jira-epic-milestones-gantt.webp",
+    "https://primeboards.example/screenshots/milestones/jira-add-milestone-to-timeline.webp",
+    "https://primeboards.example/screenshots/milestones/jira-create-project-milestones-release.webp",
+    "https://primeboards.example/screenshots/milestones/jira-milestone-planning-drag-date.webp"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Prime Boards for Jira",
+      "item": "https://primeboards.example/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Milestones in Jira",
+      "item": "https://primeboards.example/jira-milestones.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Jira have milestones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jira has no object called a milestone. Teams use what Jira does have: a release (a version with a release date), a sprint end date, an epic or other work item with a due date, or a work type of their own named Milestone. Prime Boards adds a Milestones strip to its Gantt chart for dates that are none of these."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a milestone in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common way is a release: open Releases in the project, create a version, give it a release date and set it as the fix version of the work that must be done by then. Another way is a work item with a due date, of a work type named Milestone. In Prime Boards, click the + next to Milestones on the Gantt view, type a name and pick a date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I show milestones on a Jira timeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jira's Timeline shows the releases and sprints of its project. In Prime Boards, switch on Sprints, Releases and Milestones above the Gantt chart: each becomes a strip above the timeline, with a line or a band down through the rows, for every project of the search."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a milestone and an epic in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An epic is work: it has child work items, a status and progress. A milestone is a date: something is true on that day, such as \"code is frozen\" or \"the app is live\". An epic can end at a milestone, but the two answer different questions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between a milestone and a release in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A release is one kind of milestone: a date with a list of work items attached through the Fix versions field, and a released or unreleased status. Many milestones have no such list, such as a demo, an audit or a contract date. Those fit a custom milestone better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see the milestones of several Jira projects on one timeline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A Prime Boards search can cover many projects and Jira boards. The Releases strip gets one row per project, the Sprints strip shows the sprints of every Jira board in the search, and your own milestones lie across all of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Prime Boards milestones saved in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sprints and releases are Jira's own, and a change to them is written to Jira. Your own milestones are saved in the Gantt view of the Prime Boards board, not in Jira: everyone the board is shared with sees them, and nothing is added to your Jira project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change a sprint or release date from the chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Drag a sprint or a release on its strip and confirm, or open its form to edit the name and dates. The change is saved to Jira with your own permissions. A release can also be created from the strip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which work items belong to a milestone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click a marker. A sprint highlights its work items, a release highlights the work items with that fix version, and a custom milestone highlights the work items whose bars lie in its window: its date range, or the time from its date to the next milestone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export a timeline with milestones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Gantt chart exports to PNG or PDF with the sprint, release and milestone strips as they are on screen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a milestone chart for Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Gantt chart with milestone markers is what is usually called a milestone chart. In Prime Boards it is the Gantt view with the Milestones, Releases and Sprints strips switched on; set the scale to months or quarters and group the rows by epic for a one-page plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add milestones to a Jira roadmap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jira's Timeline shows sprints and releases, not dates of your own. In Prime Boards, add the Roadmap template, click Milestones and then the + next to it. Each milestone becomes a line through the epic bars."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a milestone issue type in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A Jira admin adds a work type named Milestone and puts it in the project's work type scheme. Milestone work items then have a due date, a status, an assignee and links, like any other work item."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an epic be a milestone in Jira?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An epic can end at a milestone, but it is work, not a date. Its due date moves when its scope grows. Keep the epic for the work and add a milestone for the date it must meet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move a milestone by dragging it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On the Gantt chart of Prime Boards, drag a milestone along its strip and it moves at once. Sprints and releases can be dragged too. They ask you to confirm, because the new date is written to Jira."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does tracking milestones in Jira work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give each milestone a release or a due date, and check the work that leads to it. In Prime Boards, click a milestone on the Gantt chart: its work stays bright and the bars that end after the date stand out."
+      }
+    }
+  ]
+}
+</script>
+<script>(function(){var d=document.documentElement,s=null;try{s=sessionStorage.getItem('pb-side')}catch(e){}if(window.matchMedia('(min-width:1280px)').matches&&(s?s==='1':d.hasAttribute('data-side')))d.classList.add('side-open')})()</script>
+<noscript><style>.side{display:block;position:static;width:auto;box-shadow:none}.burger{display:none}.side-open body{padding-left:0}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 24 24"><rect width="24" height="24" rx="2.4" fill="#22252B"/><g transform="translate(1.5 1.5) scale(.875)"><rect x="0" y="0" width="11" height="11" rx="2.6" fill="#FF7A1A"/><rect x="13" y="0" width="11" height="11" rx="2.6" fill="#22C55E"/><rect x="0" y="13" width="11" height="11" rx="2.6" fill="#EC4899"/><rect x="13" y="13" width="11" height="11" rx="2.6" fill="#FACC15"/><rect x="2.5" y="2.5" width="2.5" height="6" rx=".8" fill="#fff"/><rect x="6" y="2.5" width="2.5" height="4" rx=".8" fill="#fff"/><rect x="15" y="3" width="5.5" height="2.2" rx="1.1" fill="#fff"/><rect x="17" y="6" width="5" height="2.2" rx="1.1" fill="#fff"/><path d="M5.5 17 V18.6 H3.2 V20 M5.5 18.6 H7.8 V20" fill="none" stroke="#fff" stroke-width="1"/><rect x="3.75" y="15" width="3.5" height="2.4" rx=".6" fill="#fff"/><rect x="1.8" y="19.6" width="2.8" height="2.4" rx=".6" fill="#fff"/><rect x="6.4" y="19.6" width="2.8" height="2.4" rx=".6" fill="#fff"/><rect x="15" y="19" width="2" height="3" rx=".6" fill="#22252B"/><rect x="17.75" y="17" width="2" height="5" rx=".6" fill="#22252B"/><rect x="20.5" y="15" width="2" height="7" rx=".6" fill="#22252B"/></g></symbol>
+  <!-- view glyphs: the full app icons,
+       drawn in currentColor on a 48 grid and cropped to the glyph area (5..43) so the tile colour comes from .vt / .tiles -->
+  <symbol id="g-board" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="10" width="8" height="28" rx="2"/><rect x="20" y="10" width="8" height="20" rx="2"/><rect x="31" y="10" width="8" height="24" rx="2"/></symbol>
+  <symbol id="g-gantt" viewBox="5 5 38 38" fill="currentColor"><rect x="8" y="10" width="22" height="7" rx="3.5"/><rect x="18" y="21" width="22" height="7" rx="3.5"/><rect x="12" y="32" width="26" height="7" rx="3.5"/></symbol>
+  <symbol id="g-tree" viewBox="5 5 38 38" fill="currentColor"><path d="M24 16V24M24 24H13.5V32M24 24H34.5V32" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="9" width="14" height="9" rx="2"/><rect x="7" y="30" width="13" height="9" rx="2"/><rect x="28" y="30" width="13" height="9" rx="2"/></symbol>
+  <symbol id="g-chart" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="24" width="8" height="15" rx="2"/><rect x="20" y="16" width="8" height="23" rx="2"/><rect x="31" y="9" width="8" height="30" rx="2"/></symbol>
+  <symbol id="g-table" viewBox="5 5 38 38"><rect x="9.25" y="10.25" width="29.5" height="27.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.5 17H38.5M9.5 24H38.5M9.5 31H38.5M18 10.5V37.5M28.5 10.5V37.5" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="g-list" viewBox="5 5 38 38" fill="currentColor"><circle cx="12" cy="14" r="3"/><rect x="18" y="11.5" width="21" height="5" rx="2.5"/><circle cx="12" cy="24" r="3"/><rect x="18" y="21.5" width="21" height="5" rx="2.5"/><circle cx="12" cy="34" r="3"/><rect x="18" y="31.5" width="21" height="5" rx="2.5"/></symbol>
+  <symbol id="g-pie" viewBox="5 5 38 38" fill="currentColor"><path d="M23 25L37 25A14 14 0 1 1 23 11Z"/><path d="M26 22L26 9A13 13 0 0 1 39 22Z"/></symbol>
+  <symbol id="g-line" viewBox="5 5 38 38" fill="currentColor"><path d="M9 38.5H39" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><path d="M10 33L18 26L26 28.5L36 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="14" r="3.5"/></symbol>
+  <symbol id="g-dash" viewBox="5 5 38 38" fill="currentColor"><rect x="9" y="10" width="16" height="28" rx="2"/><rect x="27" y="10" width="12" height="15" rx="2"/><rect x="27" y="27" width="12" height="11" rx="2"/></symbol>
+  <symbol id="g-issue" viewBox="0 0 24 24"><rect x="6" y="4.5" width="12" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="9" width="6" height="1.9" rx=".95" fill="currentColor"/><rect x="9" y="12.8" width="4.4" height="1.9" rx=".95" fill="currentColor"/></symbol>
+  <symbol id="g-share" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="12" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M9.2 10.9l5.6-2.8M9.2 13.1l5.6 2.8" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="g-lanes" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="4" rx="1.3"/><rect x="5" y="10.5" width="14" height="4" rx="1.3" opacity=".7"/><rect x="5" y="16" width="14" height="3.4" rx="1.3" opacity=".45"/></symbol>
+  <symbol id="g-move" viewBox="0 0 24 24"><path d="M5 12h12m-4.5-4.5L17 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-export" viewBox="0 0 24 24"><path d="M12 4.5v9m-3.6-3.6L12 13.5l3.6-3.6M6 15.5v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-check" viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6L17.5 8.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 12 12"><path d="M3 4.5L6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <!-- board card for the hero frame -->
+  <symbol id="pc" viewBox="0 0 160 70"><rect width="160" height="70" rx="10"/><rect x="0" y="12" width="3.5" height="46" rx="1.75" fill="currentColor"/><rect x="14" y="13" width="42" height="7" rx="3.5" fill="currentColor" fill-opacity=".6"/><rect x="14" y="29" width="122" height="7" rx="3.5" fill="#8B91A0" fill-opacity=".35"/><rect x="14" y="43" width="84" height="7" rx="3.5" fill="#8B91A0" fill-opacity=".24"/><circle cx="142" cy="53" r="8" fill="currentColor" fill-opacity=".2"/></symbol>
+  <!-- skeletons for screenshot slots (320 x 170). Neutral shapes inherit fill, accents use currentColor -->
+  <symbol id="sk-gantt" viewBox="0 0 320 170"><rect x="14" y="20" width="62" height="7" rx="3.5"/><rect x="14" y="40" width="54" height="7" rx="3.5"/><rect x="14" y="60" width="66" height="7" rx="3.5"/><rect x="14" y="80" width="48" height="7" rx="3.5"/><rect x="14" y="100" width="60" height="7" rx="3.5"/><rect x="14" y="120" width="52" height="7" rx="3.5"/><rect x="96" y="10" width="1" height="150"/><rect x="140" y="10" width="1" height="150"/><rect x="184" y="10" width="1" height="150"/><rect x="228" y="10" width="1" height="150"/><rect x="272" y="10" width="1" height="150"/><rect x="98" y="6" width="94" height="6" rx="3" fill="currentColor" fill-opacity=".3"/><rect x="196" y="6" width="112" height="6" rx="3" fill="currentColor" fill-opacity=".16"/><g fill="currentColor"><rect x="100" y="18" width="58" height="11" rx="5.5"/><rect x="150" y="38" width="50" height="11" rx="5.5" fill-opacity=".7"/><rect x="196" y="58" width="72" height="11" rx="5.5"/><rect x="108" y="78" width="46" height="11" rx="5.5" fill-opacity=".45"/><rect x="164" y="98" width="62" height="11" rx="5.5" fill-opacity=".7"/><rect x="232" y="118" width="62" height="11" rx="5.5"/></g><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M158 23c12 0-12 20-8 20"/><path d="M200 43c12 0-10 20-4 20"/><path d="M226 103c12 0-4 20 6 20"/></g><rect x="214" y="10" width="2" height="150" fill="currentColor"/><circle cx="215" cy="10" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="sk-map" viewBox="0 0 320 170"><rect x="8" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="122" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="236" y="12" width="76" height="148" rx="10" fill-opacity=".6"/><rect x="16" y="26" width="58" height="24" rx="7"/><rect x="16" y="120" width="58" height="24" rx="7"/><rect x="130" y="104" width="58" height="24" rx="7"/><rect x="244" y="26" width="58" height="24" rx="7"/><rect x="244" y="120" width="58" height="24" rx="7"/><g fill="currentColor"><rect x="16" y="73" width="58" height="24" rx="7"/><rect x="130" y="44" width="58" height="24" rx="7"/><rect x="244" y="73" width="58" height="24" rx="7"/></g><g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"><path d="M74 38c28 0 28 18 56 18"/><path d="M74 132c28 0 28-16 56-16"/><path d="M188 56c28 0 28-18 56-18"/><path d="M188 116c28 0 28 16 56 16"/></g><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M74 85c28 0 28-29 56-29"/><path d="M188 56c28 0 28 29 56 29"/></g></symbol>
+  <symbol id="sk-table" viewBox="0 0 320 170"><rect x="10" y="10" width="300" height="16" rx="4"/><rect x="10" y="26" width="120" height="134" fill-opacity=".5"/><rect x="10" y="44" width="300" height="1"/><rect x="10" y="62" width="300" height="1"/><rect x="10" y="80" width="300" height="1"/><rect x="10" y="98" width="300" height="1"/><rect x="10" y="116" width="300" height="1"/><rect x="10" y="134" width="300" height="1"/><rect x="60" y="10" width="1" height="150"/><rect x="130" y="10" width="1.5" height="150"/><rect x="190" y="10" width="1" height="150"/><rect x="250" y="10" width="1" height="150"/><rect x="16" y="32" width="36" height="6" rx="3"/><rect x="16" y="50" width="36" height="6" rx="3"/><rect x="16" y="68" width="36" height="6" rx="3"/><rect x="16" y="86" width="36" height="6" rx="3"/><rect x="16" y="104" width="36" height="6" rx="3"/><rect x="16" y="122" width="36" height="6" rx="3"/><rect x="66" y="32" width="56" height="6" rx="3"/><rect x="66" y="50" width="48" height="6" rx="3"/><rect x="66" y="68" width="58" height="6" rx="3"/><rect x="66" y="86" width="44" height="6" rx="3"/><rect x="66" y="104" width="52" height="6" rx="3"/><rect x="66" y="122" width="40" height="6" rx="3"/><rect x="131" y="45" width="179" height="71" fill="currentColor" fill-opacity=".16"/><rect x="131.5" y="45.5" width="178" height="70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 3"/></symbol>
+  <symbol id="sk-chart" viewBox="0 0 320 170"><rect x="10" y="10" width="146" height="76" rx="9"/><rect x="164" y="10" width="146" height="76" rx="9"/><rect x="10" y="94" width="146" height="66" rx="9"/><rect x="164" y="94" width="69" height="66" rx="9"/><rect x="241" y="94" width="69" height="66" rx="9"/><g fill="currentColor"><rect x="24" y="52" width="14" height="24" rx="3"/><rect x="44" y="44" width="14" height="32" rx="3"/><rect x="64" y="48" width="14" height="28" rx="3"/><rect x="84" y="36" width="14" height="40" rx="3"/><rect x="104" y="40" width="14" height="36" rx="3"/><rect x="124" y="30" width="14" height="46" rx="3"/><rect x="176" y="114" width="40" height="16" rx="4"/><rect x="253" y="114" width="30" height="16" rx="4" fill-opacity=".6"/></g><path d="M176 26l130 50" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M176 26l26 8 22 14 24 4 26 14 30 8" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="22" y="106" width="122" height="1"/><rect x="22" y="122" width="122" height="1"/><rect x="22" y="138" width="122" height="1"/><rect x="62" y="104" width="1" height="46"/><rect x="104" y="104" width="1" height="46"/><rect x="70" y="111" width="20" height="6" rx="3" fill="currentColor" fill-opacity=".5"/><rect x="112" y="127" width="20" height="6" rx="3" fill="currentColor" fill-opacity=".8"/></symbol>
+  <symbol id="sk-list" viewBox="0 0 320 170"><g fill="currentColor"><path d="M14 16l5 3-5 3z"/><rect x="24" y="13" width="10" height="10" rx="3"/><path d="M14 98l3 5 3-5z" transform="rotate(-90 17 100)"/><rect x="24" y="95" width="10" height="10" rx="3"/></g><rect x="40" y="15" width="110" height="7" rx="3.5"/><rect x="40" y="97" width="96" height="7" rx="3.5"/><rect x="48" y="35" width="96" height="6" rx="3"/><rect x="48" y="55" width="82" height="6" rx="3"/><rect x="48" y="75" width="104" height="6" rx="3"/><rect x="48" y="117" width="88" height="6" rx="3" fill-opacity=".5"/><rect x="48" y="137" width="74" height="6" rx="3" fill-opacity=".5"/><rect x="30" y="32" width="1.4" height="52" fill="currentColor" fill-opacity=".4"/><g fill="currentColor" fill-opacity=".3"><rect x="200" y="34" width="38" height="8" rx="4"/><rect x="200" y="54" width="38" height="8" rx="4"/><rect x="200" y="74" width="38" height="8" rx="4"/></g><circle cx="258" cy="38" r="5"/><circle cx="258" cy="58" r="5"/><circle cx="258" cy="78" r="5"/><rect x="276" y="35" width="28" height="6" rx="3"/><rect x="276" y="55" width="28" height="6" rx="3"/><rect x="276" y="75" width="28" height="6" rx="3"/><rect x="10" y="29" width="300" height="1"/><rect x="10" y="89" width="300" height="1"/></symbol>
+  <symbol id="sk-issue" viewBox="0 0 320 170"><rect x="14" y="12" width="170" height="11" rx="5.5"/><rect x="14" y="32" width="200" height="6" rx="3"/><rect x="14" y="44" width="182" height="6" rx="3"/><rect x="236" y="12" width="72" height="6" rx="3"/><rect x="236" y="24" width="56" height="6" rx="3"/><rect x="236" y="36" width="64" height="6" rx="3"/><rect x="12" y="62" width="296" height="98" rx="10" fill="currentColor" fill-opacity=".08"/><rect x="12.5" y="62.5" width="295" height="97" rx="10" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="24" y="72" width="70" height="7" rx="3.5" fill="currentColor" fill-opacity=".6"/><rect x="34" y="94" width="58" height="22" rx="6" fill="currentColor"/><rect x="132" y="94" width="58" height="22" rx="6"/><rect x="132" y="126" width="58" height="22" rx="6"/><rect x="230" y="110" width="58" height="22" rx="6" fill="currentColor" fill-opacity=".6"/><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M92 105h40"/><path d="M92 105c20 0 20 32 40 32"/><path d="M190 105c20 0 20 16 40 16"/></g></symbol>
+  <symbol id="sk-share" viewBox="0 0 320 170"><rect x="14" y="14" width="150" height="20" rx="6"/><rect x="14" y="40" width="150" height="20" rx="6"/><rect x="14" y="66" width="150" height="20" rx="6"/><rect x="14" y="92" width="150" height="20" rx="6"/><g fill="currentColor"><rect x="20" y="19" width="10" height="10" rx="3"/><rect x="20" y="45" width="10" height="10" rx="3" fill-opacity=".6"/><rect x="20" y="71" width="10" height="10" rx="3" fill-opacity=".6"/><rect x="20" y="97" width="10" height="10" rx="3" fill-opacity=".6"/></g><rect x="148" y="30" width="160" height="124" rx="12" fill="currentColor" fill-opacity=".14"/><rect x="148.5" y="30.5" width="159" height="123" rx="12" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="162" y="44" width="80" height="8" rx="4" fill="currentColor" fill-opacity=".7"/><rect x="162" y="64" width="40" height="6" rx="3"/><rect x="162" y="76" width="132" height="16" rx="5"/><rect x="162" y="100" width="40" height="6" rx="3"/><rect x="162" y="112" width="132" height="16" rx="5"/><rect x="246" y="134" width="48" height="12" rx="6" fill="currentColor"/></symbol>
+  <symbol id="sk-swim" viewBox="0 0 320 170"><rect x="74" y="10" width="72" height="10" rx="5"/><rect x="156" y="10" width="72" height="10" rx="5"/><rect x="238" y="10" width="72" height="10" rx="5"/><rect x="10" y="32" width="54" height="7" rx="3.5"/><rect x="10" y="80" width="54" height="7" rx="3.5"/><rect x="10" y="128" width="54" height="7" rx="3.5"/><rect x="10" y="74" width="300" height="1"/><rect x="10" y="122" width="300" height="1"/><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"><rect x="76.5" y="28.5" width="67" height="40" rx="6"/><rect x="158.5" y="76.5" width="67" height="40" rx="6"/><rect x="240.5" y="124.5" width="67" height="40" rx="6"/></g><g fill="currentColor" fill-opacity=".55"><rect x="82" y="36" width="56" height="12" rx="4"/><rect x="82" y="52" width="56" height="12" rx="4"/><rect x="164" y="84" width="56" height="12" rx="4"/><rect x="164" y="100" width="56" height="12" rx="4"/><rect x="246" y="132" width="56" height="12" rx="4"/><rect x="246" y="148" width="56" height="12" rx="4"/></g><rect x="160" y="34" width="62" height="14" rx="4"/><rect x="242" y="34" width="62" height="14" rx="4"/><rect x="78" y="84" width="62" height="14" rx="4"/><rect x="242" y="84" width="62" height="14" rx="4"/><rect x="78" y="132" width="62" height="14" rx="4"/></symbol>
+  <symbol id="sk-drag" viewBox="0 0 320 170"><rect x="14" y="10" width="140" height="150" rx="10" fill-opacity=".6"/><rect x="166" y="10" width="140" height="150" rx="10" fill-opacity=".6"/><rect x="166.5" y="10.5" width="139" height="149" rx="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="24" y="20" width="54" height="7" rx="3.5"/><rect x="176" y="20" width="54" height="7" rx="3.5"/><rect x="24" y="38" width="120" height="14" rx="4"/><rect x="24" y="130" width="120" height="14" rx="4"/><rect x="176" y="38" width="120" height="14" rx="4"/><g transform="translate(70 62) rotate(-3)"><rect width="128" height="62" rx="8" fill="currentColor" fill-opacity=".18"/><rect x=".5" y=".5" width="127" height="61" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="8" y="7" width="70" height="8" rx="4" fill="currentColor"/><g fill="currentColor" fill-opacity=".55"><rect x="8" y="22" width="26" height="14" rx="3"/><rect x="38" y="22" width="26" height="14" rx="3"/><rect x="68" y="22" width="26" height="14" rx="3"/><rect x="98" y="22" width="22" height="14" rx="3"/><rect x="8" y="40" width="26" height="14" rx="3"/><rect x="38" y="40" width="26" height="14" rx="3"/><rect x="68" y="40" width="26" height="14" rx="3"/><rect x="98" y="40" width="22" height="14" rx="3"/></g></g><path d="M142 72l9 22 3-9 9-3z" fill="currentColor" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="sk-export" viewBox="0 0 320 170"><rect x="10" y="10" width="190" height="150" rx="10"/><rect x="22" y="22" width="80" height="8" rx="4" fill="currentColor" fill-opacity=".6"/><path d="M26 136L186 54" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M26 140l30-8 26-14 24-4 26-16 24-6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M26 58h160" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.4"/><rect x="186" y="34" width="122" height="104" rx="10" fill="currentColor" fill-opacity=".14"/><rect x="186.5" y="34.5" width="121" height="103" rx="10" fill="none" stroke="currentColor" stroke-opacity=".6"/><rect x="194" y="44" width="106" height="20" rx="5" fill="currentColor" fill-opacity=".5"/><rect x="202" y="51" width="30" height="6" rx="3"/><rect x="202" y="75" width="30" height="6" rx="3"/><rect x="202" y="97" width="34" height="6" rx="3"/><rect x="202" y="119" width="28" height="6" rx="3"/></symbol>
+  <symbol id="sk-cards" viewBox="0 0 320 170"><rect x="10" y="10" width="96" height="10" rx="5"/><rect x="112" y="10" width="96" height="10" rx="5"/><rect x="214" y="10" width="96" height="10" rx="5"/><g fill="currentColor" fill-opacity=".5"><rect x="10" y="28" width="96" height="34" rx="6"/><rect x="112" y="28" width="96" height="34" rx="6"/><rect x="214" y="28" width="96" height="34" rx="6"/></g><rect x="10" y="68" width="96" height="34" rx="6"/><rect x="112" y="68" width="96" height="34" rx="6"/><rect x="10" y="108" width="96" height="34" rx="6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="site">
+    <div class="wrap bar">
+        <button type="button" class="burger" aria-controls="side" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+        <a class="brand" href="./" aria-label="Prime Boards for Jira, home"><svg aria-hidden="true"><use href="#logo"/></svg>Prime Boards <small>for Jira</small></a>
+        <div class="bar-end">
+            <a class="ask" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Ask your admin</a>
+            <a class="btn btn-primary btn-sm" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=milestones" target="_blank" rel="noopener">Try free</a>
+        </div>
+    </div>
+</header>
+
+<nav class="side" id="side" aria-label="All pages">
+    <div class="side-sec">
+        <p class="side-h">Views</p>
+        <ul><li><a href="jira-gantt-chart.html"><span class="vt sm c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span><span>Gantt chart in Jira</span></a></li><li><a href="jira-dependency-map.html"><span class="vt sm c-p"><svg aria-hidden="true"><use href="#g-tree"/></svg></span><span>Dependency map in Jira</span></a></li><li><a href="jira-scrum-kanban-board-multiple-projects.html"><span class="vt sm c-o"><svg aria-hidden="true"><use href="#g-board"/></svg></span><span>Scrum &amp; Kanban boards</span></a></li><li><a href="jira-spreadsheet-excel.html"><span class="vt sm c-y"><svg aria-hidden="true"><use href="#g-table"/></svg></span><span>Spreadsheet &amp; Excel</span></a></li><li><a href="jira-list-view-hierarchy.html"><span class="vt sm c-p"><svg aria-hidden="true"><use href="#g-list"/></svg></span><span>List view &amp; hierarchy</span></a></li><li><a href="jira-reports-and-charts.html"><span class="vt sm c-y"><svg aria-hidden="true"><use href="#g-chart"/></svg></span><span>Reports &amp; charts</span></a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Templates</p>
+        <a class="side-all" href="jira-view-templates.html"><span>All view templates<small>Ready-made views, one click each</small></span><b aria-hidden="true">&rarr;</b></a>
+        <ul><li><a href="jira-roadmap-multiple-projects.html">Roadmap</a></li><li><a href="jira-portfolio-management-multiple-projects.html">Portfolio</a></li><li><a href="jira-timeline-multiple-projects.html">Portfolio timeline</a></li><li><a href="jira-release-management.html">Release plan</a></li><li><a href="jira-cross-project-releases.html">Release timeline</a></li><li><a href="jira-program-board-pi-planning.html">Program board</a></li><li><a href="jira-story-map.html">Story map</a></li><li><a href="jira-sprint-report-burndown-velocity.html">Sprint report</a></li><li><a href="jira-project-status-report.html">Health check</a></li><li><a href="jira-deadlines-overdue.html">Deadlines</a></li><li><a href="jira-blocked-issues.html">Blocker map</a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Boards and planning</p>
+        <ul><li><a href="jira-swimlanes.html">Swimlanes on any field</a></li><li><a href="jira-board-show-subtasks.html">Sub-tasks on a board</a></li><li><a href="jira-service-management-kanban-board.html">Service management board</a></li><li><a href="jira-milestones.html" aria-current="page">Milestones</a></li><li><a href="jira-critical-path.html">Critical path</a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Tables and lists</p>
+        <ul><li><a href="jira-table-view.html">Table view</a></li><li><a href="jira-tree-view-issue-hierarchy.html">Tree view &amp; issue hierarchy</a></li><li><a href="jira-all-epics-view.html">All epics in one view</a></li><li><a href="jira-backlog-multiple-projects.html">Backlog across projects</a></li><li><a href="jira-work-breakdown-structure-wbs.html">Work breakdown structure</a></li><li><a href="jira-bulk-edit.html">Bulk edit &amp; mass update</a></li><li><a href="jira-sum-story-points.html">Sum story points</a></li></ul>
+    </div>
+    <div class="side-sec">
+        <p class="side-h">Reports and export</p>
+        <ul><li><a href="jira-epic-progress-report.html">Epic progress report</a></li><li><a href="jira-custom-reports-charts.html">Custom reports &amp; charts</a></li><li><a href="jira-export-to-excel.html">Export to Excel</a></li><li><a href="jira-export-to-pdf.html">Export to PDF</a></li></ul>
+    </div>
+    <div class="side-sec legal">
+        <p class="side-h">Help and legal</p>
+        <ul><li><a href="open-prime-boards-in-jira.html">Where to open</a></li><li><a href="support.html">Support</a></li><li><a href="privacy_policy.html">Privacy Policy</a></li><li><a href="terms_of_use.html">Terms of use</a></li></ul>
+    </div>
+    <div class="side-cta"><a class="btn btn-primary btn-sm" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=milestones" target="_blank" rel="noopener">Try free on Atlassian Marketplace</a><a class="ask-m" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Not a Jira admin? Ask your admin</a></div>
+</nav>
+
+<main id="main">
+<!-- site-update-2026-12-09: new page -->
+<section class="hero t-hero" aria-labelledby="h1"><div class="wrap t-grid"><div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Prime Boards</a></li><li aria-current="page">Milestones in Jira</li></ol></nav><p class="pill"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span><span>In the app: the <b>Milestones</b>, <b>Releases</b> and <b>Sprints</b> strips of the Gantt view</span></p><h1 id="h1">Milestones in Jira: how to create them and see them on a timeline</h1><p class="lead">Jira has no field or work type called "milestone". Teams mark their key dates with releases, sprints, due dates or a work type of their own. <b>Prime Boards shows all of them on one Gantt chart</b>, across projects, and adds a strip for the dates that are none of these: a code freeze, a demo, a go-live.</p><div class="ctas"><a class="btn btn-primary" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=milestones" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#logo"/></svg>Try Prime Boards free on Atlassian Marketplace</a><a class="btn btn-glass" href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Not a Jira admin? Ask your admin to install it</a></div><ul class="trust"><li><span class="vt c-g"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Free trial</li><li><span class="vt c-o"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Any Jira Cloud plan</li><li><span class="vt c-p"><svg aria-hidden="true"><use href="#g-check"/></svg></span>No setup</li><li><span class="vt c-y"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Built on Atlassian Forge, data stays in Atlassian</li></ul></div><nav class="toc" aria-labelledby="toc-h"><p class="toc-h" id="toc-h">On this page</p><ol><li><a href="#what-is-a-milestone">What a milestone is</a></li><li><a href="#milestones-in-jira">Jira&#x27;s own ways first</a></li><li><a href="#milestone-vs-epic">Milestone vs epic</a></li><li><a href="#milestone-issue-type">Milestone issue type</a></li><li><a href="#milestones-on-a-gantt-chart">Timeline milestones</a></li><li><a href="#how-to">Step by step</a></li><li><a href="#milestones-in-jira-roadmap">Milestones in a roadmap</a></li><li><a href="#milestone-tracking">Milestone tracking</a></li><li><a href="#limits">What it does not do</a></li><li><a href="#faq-h">Frequently asked questions</a></li></ol></nav></div></section><section class="sec t-sec" aria-labelledby="what-is-a-milestone"><div class="wrap t-split"><h2 id="what-is-a-milestone">What a milestone is</h2><div class="prose"><p>A milestone is a <b>date that matters</b>, not a piece of work. On that day something is true: the design is approved, the code is frozen, the release is live, the old system is switched off. It takes no time and nobody is assigned to it, but the work before it has to be done by then.</p><p>On a timeline a milestone is a line or a diamond, where work is a bar. Reading a plan by its milestones answers the question a status meeting asks first: are we still going to make the date?</p></div></div></section><section class="sec t-sec" aria-labelledby="milestones-in-jira"><div class="wrap t-split"><h2 id="milestones-in-jira">Jira milestones: the ways Jira itself offers</h2><div class="prose"><p>There is no milestone object in Jira. Four things stand in for one, and many teams use more than one of them:</p><div class="tbl"><table><thead><tr><th>Way</th><th>What it is</th><th>Good for</th><th>Keep in mind</th></tr></thead><tbody><tr><td>Release</td><td>A version of the project with a release date; work items point to it through Fix versions</td><td>A delivery date with a clear list of work</td><td>It belongs to one project</td></tr><tr><td>Sprint</td><td>The end date of a sprint on a Jira board</td><td>The regular rhythm of a team</td><td>Every two weeks is a rhythm, not a milestone plan</td></tr><tr><td>Milestone work type</td><td>A work item of a work type named Milestone, with a due date</td><td>Dates that need an owner, a status and links</td><td>It looks like work in every list and report</td></tr><tr><td>Epic with a due date</td><td>The epic's own due date</td><td>The end of one large piece of work</td><td>An epic is work, so its date moves with its scope</td></tr></tbody></table></div><p><b>How to create a milestone in Jira as a release:</b></p><ol><li>Open the project and go to <b>Releases</b>.</li><li>Click <b>Create release</b>, name it after the milestone and set the <b>release date</b>.</li><li>On each work item that must be finished by then, set <b>Fix versions</b> to that release.</li><li>Open the project's <b>Timeline</b>: it can show the releases and sprints of the project above the bars.</li><li>When the date is reached, open the release and click <b>Release</b>.</li></ol><p><b>As a work item:</b> add a work type named Milestone to the project (in the project's settings, or ask your Jira admin), create one work item per milestone with a due date, and link the work it waits for with "is blocked by".</p><p><b>What a chart with milestones adds:</b> releases, sprints and your own dates in one picture for every project of a plan, each with a line through the rows, so you can see which bars end too late.</p></div></div></section><section class="sec t-sec" aria-labelledby="milestone-vs-epic"><div class="wrap t-split"><h2 id="milestone-vs-epic">Milestone vs epic, release and sprint</h2><div class="prose"><p>A milestone and an epic often share a date, which is why teams mix them up. They answer different questions:</p><div class="tbl"><table><thead><tr><th>Question</th><th>Milestone</th><th>Epic</th><th>Release</th><th>Sprint</th></tr></thead><tbody><tr><td>Is it work?</td><td>No, a point in time</td><td>Yes, a large piece of work</td><td>No, a delivery</td><td>No, a time box</td></tr><tr><td>Has child work items?</td><td>No</td><td>Yes</td><td>Work items point to it through Fix versions</td><td>Work items are planned into it</td></tr><tr><td>Its date means</td><td>Something is true on that day</td><td>The work should end then</td><td>The version ships then</td><td>The team reviews its work then</td></tr><tr><td>When scope grows</td><td>The date stays, the risk grows</td><td>The date moves</td><td>Work moves to the next release</td><td>Work moves to the next sprint</td></tr></tbody></table></div><p><b>Epic milestones.</b> Many plans have one milestone per epic: the date by which the epic has to be done. Group the Gantt rows by epic and add one milestone per epic. A bar that ends after its line is late, and the epic bar, which spans its work, shows it too.</p></div></div></section><section class="sec t-sec" aria-labelledby="milestone-issue-type"><div class="wrap t-split"><h2 id="milestone-issue-type">A milestone issue type in Jira</h2><div class="prose"><p>When a milestone needs an owner, a status and "blocks" links, make it a work item. A Jira admin adds the work type (issue type) once:</p><ol><li>Company-managed project: <b>Settings → Work items → Work types</b>, click <b>Add work type</b>, name it Milestone. Then add it to the work type scheme of the project.</li><li>Team-managed project: <b>Project settings → Work types</b>, click <b>Add work type</b>.</li><li>Create one Milestone work item per date. Set its due date, and link the work it waits for with <b>is blocked by</b>.</li></ol><p>Such a work item is found with JQL (<code>issuetype = Milestone</code>), appears in reports, and counts in totals like any other. In Prime Boards it shows in every view of a board with its dates and links, and the <a href="jira-critical-path.html">critical path</a> can end at it. The Milestones strip is the lighter way, for dates that need none of this.</p></div></div></section><div class="wrap feats"><div class="duo"><article class="feat c-g"><figure class="shot c-g" data-shot="ML01" data-kind="webp" data-file="screenshots/milestones/jira-milestones-gantt-chart.webp" data-alt="Milestones in Jira on a Gantt chart: five project milestones as coloured lines above the bars of the work items"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/milestones/jira-milestones-gantt-chart-1280.webp" srcset="screenshots/milestones/jira-milestones-gantt-chart-1280.webp 1280w, screenshots/milestones/jira-milestones-gantt-chart.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Milestones in Jira on a Gantt chart: five project milestones as coloured lines above the bars of the work items" width="1280" height="800" class="screenshot" fetchpriority="high" decoding="async" data-full="screenshots/milestones/jira-milestones-gantt-chart.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Milestones in Jira on a Gantt chart: five project milestones as coloured lines above the bars of the work items"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Milestones over the whole plan</h3><p class="ls">Five dates of a migration project, each a line down through the rows; one is a date range</p></article><article class="feat c-g"><figure class="shot c-g" data-shot="ML03" data-kind="webp" data-file="screenshots/milestones/jira-milestones-editor-dates-colors.webp" data-alt="Editing the milestones of a Jira plan: names, start and end dates and colours in one list"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt + Milestones editor</div><img src="screenshots/milestones/jira-milestones-editor-dates-colors-1280.webp" srcset="screenshots/milestones/jira-milestones-editor-dates-colors-1280.webp 1280w, screenshots/milestones/jira-milestones-editor-dates-colors.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Editing the milestones of a Jira plan: names, start and end dates and colours in one list" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-milestones-editor-dates-colors.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Editing the milestones of a Jira plan: names, start and end dates and colours in one list"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>One list to edit them</h3><p class="ls">Name, date or date range and colour; drag a row to reorder</p></article></div></div><section class="sec t-sec" aria-labelledby="milestones-on-a-gantt-chart"><div class="wrap t-split"><h2 id="milestones-on-a-gantt-chart">Timeline milestones: three kinds on one chart</h2><div class="prose"><p>Above the timeline of the Gantt view, three buttons switch on three strips. Each strip is a row of markers above the dates, and every marker reaches down through the rows of the chart.</p><div class="tbl"><table><thead><tr><th>Strip</th><th>Comes from</th><th>On the chart</th><th>Changes are saved</th></tr></thead><tbody><tr><td>Sprints</td><td>The Jira sprints of the work items in the search, from every Jira board</td><td>A tinted band over the days of the sprint</td><td>To Jira</td></tr><tr><td>Releases</td><td>The fix versions that have a release date; one row per project</td><td>A line on the release date, with a check mark once released</td><td>To Jira</td></tr><tr><td>Milestones</td><td>Your own list: a name, a date or a date range, one of ten colours; up to 50 per view</td><td>A line on the date, or a band over the range</td><td>In the view of the board, not in Jira</td></tr></tbody></table></div><ul><li><b>Add a milestone in two clicks.</b> The + next to Milestones creates one on today's date; rename it and pick the date. The gear opens the whole list.</li><li><b>Drag a marker to move the date.</b> A milestone moves at once. A sprint or a release asks you to confirm, and the new dates are saved to Jira.</li><li><b>Edit sprints and releases in place.</b> Name and dates in a small form; a release can also be marked released. A new release or sprint can be created from its strip.</li><li><b>Click a marker to see its work.</b> The work items of the sprint or release are highlighted and the rest is dimmed. For your own milestone, the work items in its window are highlighted.</li><li><b>A card with the countdown.</b> The click also opens a card: the dates, "6 days left", "in 20 days" or "ended 1 day ago", the sprint goal, and a link to the Jira board or the release page.</li><li><b>Across projects.</b> One board can cover many projects and Jira boards, so the releases of every project and the sprints of every team are on the same timeline. More detail: <a href="jira-timeline-multiple-projects.html">a timeline for multiple projects</a>.</li></ul><p>A release without a release date has no place on a timeline; the chart says how many there are, so you can set the dates in Jira.</p></div></div></section><div class="wrap feats"><div class="duo tint"><article class="feat c-g"><figure class="shot c-g" data-shot="ML02" data-kind="webp" data-file="screenshots/milestones/jira-milestone-highlight-work-items.webp" data-alt="A code freeze milestone selected on a Jira timeline: its card with the date and the work items of its window highlighted"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/milestones/jira-milestone-highlight-work-items-1280.webp" srcset="screenshots/milestones/jira-milestone-highlight-work-items-1280.webp 1280w, screenshots/milestones/jira-milestone-highlight-work-items.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="A code freeze milestone selected on a Jira timeline: its card with the date and the work items of its window highlighted" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-milestone-highlight-work-items.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: A code freeze milestone selected on a Jira timeline: its card with the date and the work items of its window highlighted"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Click a milestone to see its work</h3><p class="ls">The card shows the date and the window; the bars in that window stay bright</p></article><article class="feat c-g"><figure class="shot c-g" data-shot="ML04" data-kind="webp" data-file="screenshots/milestones/jira-sprints-releases-timeline-two-projects.webp" data-alt="Sprints and releases of two Jira projects as strips above a Gantt chart, with the card of the active sprint open"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/milestones/jira-sprints-releases-timeline-two-projects-1280.webp" srcset="screenshots/milestones/jira-sprints-releases-timeline-two-projects-1280.webp 1280w, screenshots/milestones/jira-sprints-releases-timeline-two-projects.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Sprints and releases of two Jira projects as strips above a Gantt chart, with the card of the active sprint open" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-sprints-releases-timeline-two-projects.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Sprints and releases of two Jira projects as strips above a Gantt chart, with the card of the active sprint open"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Sprints and releases of two projects</h3><p class="ls">Jira's own dates as strips: one row of releases per project, sprints as bands</p></article></div></div><div class="wrap feats"><div class="duo"><article class="feat c-g"><figure class="shot c-g" data-shot="ML05" data-kind="webp" data-file="screenshots/milestones/jira-epic-milestones-gantt.webp" data-alt="Jira epic milestones on a Gantt chart: the work of four epics of an online banking project, a milestone line per epic and a pilot period"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/milestones/jira-epic-milestones-gantt-1280.webp" srcset="screenshots/milestones/jira-epic-milestones-gantt-1280.webp 1280w, screenshots/milestones/jira-epic-milestones-gantt.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Jira epic milestones on a Gantt chart: the work of four epics of an online banking project, a milestone line per epic and a pilot period" width="1280" height="940" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-epic-milestones-gantt.webp" data-w="2560" data-h="1880" tabindex="0" role="button" aria-label="Open full size: Jira epic milestones on a Gantt chart: the work of four epics of an online banking project, a milestone line per epic and a pilot period"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Epic milestones</h3><p class="ls">One date per epic of Online banking, and a pilot period across them</p></article><article class="feat c-g"><figure class="shot c-g" data-shot="ML06" data-kind="webp" data-file="screenshots/milestones/jira-add-milestone-to-timeline.webp" data-alt="Adding a milestone to a Jira timeline: the Edit milestone dialog with a new milestone named Pilot with branch staff on today&#x27;s date"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt + Edit milestone</div><img src="screenshots/milestones/jira-add-milestone-to-timeline-1280.webp" srcset="screenshots/milestones/jira-add-milestone-to-timeline-1280.webp 1280w, screenshots/milestones/jira-add-milestone-to-timeline.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Adding a milestone to a Jira timeline: the Edit milestone dialog with a new milestone named Pilot with branch staff on today&#x27;s date" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-add-milestone-to-timeline.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Adding a milestone to a Jira timeline: the Edit milestone dialog with a new milestone named Pilot with branch staff on today&#x27;s date"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Add a milestone to the timeline</h3><p class="ls">The + adds one on today's date: type the name, pick the colour and the dates</p></article></div></div><div class="wrap feats"><div class="duo tint"><article class="feat c-g"><figure class="shot c-g" data-shot="ML07" data-kind="webp" data-file="screenshots/milestones/jira-create-project-milestones-release.webp" data-alt="Creating a project milestone as a Jira release from the timeline: the Create release form with project, name and release date"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt + Create release</div><img src="screenshots/milestones/jira-create-project-milestones-release-1280.webp" srcset="screenshots/milestones/jira-create-project-milestones-release-1280.webp 1280w, screenshots/milestones/jira-create-project-milestones-release.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Creating a project milestone as a Jira release from the timeline: the Create release form with project, name and release date" width="1280" height="800" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-create-project-milestones-release.webp" data-w="2560" data-h="1600" tabindex="0" role="button" aria-label="Open full size: Creating a project milestone as a Jira release from the timeline: the Create release form with project, name and release date"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Create project milestones as Jira releases</h3><p class="ls">The + after Releases creates a release in the project you choose</p></article><article class="feat c-g"><figure class="shot c-g" data-shot="ML08" data-kind="webp" data-file="screenshots/milestones/jira-milestone-planning-drag-date.webp" data-alt="Jira milestone planning on a Gantt chart: the Store submission milestone dragged to December 19, next to a holiday freeze and an app launch over the work of three teams"><div class="shot-bar"><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Gantt</div><img src="screenshots/milestones/jira-milestone-planning-drag-date-1280.webp" srcset="screenshots/milestones/jira-milestone-planning-drag-date-1280.webp 1280w, screenshots/milestones/jira-milestone-planning-drag-date.webp 2560w" sizes="(max-width: 900px) 94vw, 560px" alt="Jira milestone planning on a Gantt chart: the Store submission milestone dragged to December 19, next to a holiday freeze and an app launch over the work of three teams" width="1280" height="664" class="screenshot" loading="lazy" decoding="async" data-full="screenshots/milestones/jira-milestone-planning-drag-date.webp" data-w="2560" data-h="1328" tabindex="0" role="button" aria-label="Open full size: Jira milestone planning on a Gantt chart: the Store submission milestone dragged to December 19, next to a holiday freeze and an app launch over the work of three teams"></figure><h3><span class="vt c-g"><svg aria-hidden="true"><use href="#g-gantt"/></svg></span>Milestone planning: drag the date</h3><p class="ls">A milestone moves at once, and the chip shows the new day</p></article></div></div><section class="sec t-sec" aria-labelledby="how-to"><div class="wrap t-split"><h2 id="how-to">How to create milestones in Jira with Prime Boards</h2><div class="prose"><ol><li>Open <b>Apps → Prime Boards</b> and pick the projects, Jira boards, sprints or releases of the plan on the <b>Search</b> page.</li><li>Open the <b>Gantt</b> tab.</li><li>Click <b>Sprints</b> and <b>Releases</b> above the timeline to show Jira's own dates.</li><li>Click the <b>+</b> next to <b>Milestones</b> for each date of your own: type the name, pick the date, add an end date if it is a period, choose a colour.</li><li>Set the scale to <b>Months</b> or <b>Quarters</b> to see the whole plan, or click <b>Fit</b>.</li><li><b>Save</b> the board and share it, so the team sees the same milestones.</li></ol><p>For a plan of epics only, start from the <a href="jira-roadmap-multiple-projects.html">Roadmap view</a>: every epic as one bar by month, with the release markers above.</p></div></div></section><section class="sec t-sec" aria-labelledby="milestones-in-jira-roadmap"><div class="wrap t-split"><h2 id="milestones-in-jira-roadmap">A milestone roadmap: how to add milestones in a Jira roadmap</h2><div class="prose"><p>Jira's Timeline has no marker for a date of your own. What it can show above the bars are the sprints and the releases of the project. In Prime Boards a roadmap is a Gantt view, so the three strips work there too:</p><ol><li>Click <b>+</b> after the view tabs and pick the <b>Roadmap</b> template in the Gantt group. Every epic becomes one bar by month, and the Releases strip is on.</li><li>Click <b>Milestones</b>, then the <b>+</b> next to it, for each key date: a launch, a planning day, a freeze.</li><li>Switch the scale to <b>Quarters</b> for the long view. The milestones stay on the dates you gave them.</li></ol><p>Two more templates carry milestone dates. <b>Release timeline</b> shows the releases by month, one row per release. <b>Deadlines</b> is a board of the due dates, weeks as columns and people as rows. All templates are on the <a href="jira-view-templates.html">view templates page</a>, and the roadmap has its own page: <a href="jira-roadmap-multiple-projects.html">a roadmap across projects</a>.</p></div></div></section><section class="sec t-sec" aria-labelledby="milestone-tracking"><div class="wrap t-split"><h2 id="milestone-tracking">Milestone tracking: is the work done before the date?</h2><div class="prose"><p>Tracking milestones means checking, every week, whether the work that leads to each date will be done in time. In Jira you open the release page of each version, or a filter per milestone. On one board of Prime Boards:</p><ul><li><b>Gantt.</b> Click a marker. The work of its sprint, its release or its window stays bright. Bars that end after the line are the ones to talk about. Add the Status and Progress columns to the grid to read each row.</li><li><b>Charts.</b> Filter the search to one release and add a burnup chart and a "done percent" number for the work of that milestone.</li><li><b>Table.</b> Sort by due date and fill in the dates that are missing, so every work item reaches the chart.</li></ul><p>The same search also opens as <a href="jira-scrum-kanban-board-multiple-projects.html">Scrum and Kanban boards</a>, a <a href="jira-dependency-map.html">dependency map</a> and a <a href="jira-list-view-hierarchy.html">list</a>. Your own milestones are drawn only on the Gantt view. A release with the same name in several projects is tracked as one: <a href="jira-cross-project-releases.html">cross-project releases</a>.</p></div></div></section><section class="sec t-sec" aria-labelledby="limits"><div class="wrap t-split"><h2 id="limits">What it does not do</h2><div class="prose"><ul><li><b>Your own milestones are not Jira work items.</b> They cannot be found with JQL, have no status and no assignee, and do not appear in Jira itself. Use a release or a milestone work type when you need that.</li><li><b>They live in the Gantt view.</b> The other views of a board do not show them.</li><li><b>No links to a milestone.</b> A work item cannot "block" a custom milestone; the chart shows which bars cross its date.</li><li><b>No counts on the cards.</b> A search may hold only part of a sprint or a release, so the cards show dates, not totals.</li></ul></div></div></section><section class="sec t-sec" aria-labelledby="related"><div class="wrap t-split"><h2 id="related">Related</h2><div class="prose"><p><a href="jira-gantt-chart.html">Gantt chart in Jira</a> · <a href="jira-release-management.html">release management</a> · <a href="jira-roadmap-multiple-projects.html">roadmap across projects</a> · <a href="jira-critical-path.html">critical path in Jira</a> · <a href="jira-timeline-multiple-projects.html">a timeline for multiple projects</a> · <a href="jira-cross-project-releases.html">cross-project releases</a></p></div></div></section><section class="sec" aria-labelledby="faq-h"><div class="wrap"><div class="faq-head"><h2 id="faq-h">Frequently asked questions</h2></div><div class="faq"><div class="qa"><h3>Does Jira have milestones?</h3><p>Jira has no object called a milestone. Teams use what Jira does have: a release (a version with a release date), a sprint end date, an epic or other work item with a due date, or a work type of their own named Milestone. Prime Boards adds a Milestones strip to its Gantt chart for dates that are none of these.</p></div><div class="qa"><h3>How do I create a milestone in Jira?</h3><p>The most common way is a release: open Releases in the project, create a version, give it a release date and set it as the fix version of the work that must be done by then. Another way is a work item with a due date, of a work type named Milestone. In Prime Boards, click the + next to Milestones on the Gantt view, type a name and pick a date.</p></div><div class="qa"><h3>How do I show milestones on a Jira timeline?</h3><p>Jira's Timeline shows the releases and sprints of its project. In Prime Boards, switch on Sprints, Releases and Milestones above the Gantt chart: each becomes a strip above the timeline, with a line or a band down through the rows, for every project of the search.</p></div><div class="qa"><h3>What is the difference between a milestone and an epic in Jira?</h3><p>An epic is work: it has child work items, a status and progress. A milestone is a date: something is true on that day, such as "code is frozen" or "the app is live". An epic can end at a milestone, but the two answer different questions.</p></div><div class="qa"><h3>What is the difference between a milestone and a release in Jira?</h3><p>A release is one kind of milestone: a date with a list of work items attached through the Fix versions field, and a released or unreleased status. Many milestones have no such list, such as a demo, an audit or a contract date. Those fit a custom milestone better.</p></div><div class="qa"><h3>Can I see the milestones of several Jira projects on one timeline?</h3><p>Yes. A Prime Boards search can cover many projects and Jira boards. The Releases strip gets one row per project, the Sprints strip shows the sprints of every Jira board in the search, and your own milestones lie across all of them.</p></div><div class="qa"><h3>Are Prime Boards milestones saved in Jira?</h3><p>Sprints and releases are Jira's own, and a change to them is written to Jira. Your own milestones are saved in the Gantt view of the Prime Boards board, not in Jira: everyone the board is shared with sees them, and nothing is added to your Jira project.</p></div><div class="qa"><h3>Can I change a sprint or release date from the chart?</h3><p>Yes. Drag a sprint or a release on its strip and confirm, or open its form to edit the name and dates. The change is saved to Jira with your own permissions. A release can also be created from the strip.</p></div><div class="qa"><h3>Which work items belong to a milestone?</h3><p>Click a marker. A sprint highlights its work items, a release highlights the work items with that fix version, and a custom milestone highlights the work items whose bars lie in its window: its date range, or the time from its date to the next milestone.</p></div><div class="qa"><h3>Can I export a timeline with milestones?</h3><p>Yes. The Gantt chart exports to PNG or PDF with the sprint, release and milestone strips as they are on screen.</p></div><div class="qa"><h3>Is there a milestone chart for Jira?</h3><p>A Gantt chart with milestone markers is what is usually called a milestone chart. In Prime Boards it is the Gantt view with the Milestones, Releases and Sprints strips switched on; set the scale to months or quarters and group the rows by epic for a one-page plan.</p></div><div class="qa"><h3>How do I add milestones to a Jira roadmap?</h3><p>Jira's Timeline shows sprints and releases, not dates of your own. In Prime Boards, add the Roadmap template, click Milestones and then the + next to it. Each milestone becomes a line through the epic bars.</p></div><div class="qa"><h3>Can I add a milestone issue type in Jira?</h3><p>Yes. A Jira admin adds a work type named Milestone and puts it in the project's work type scheme. Milestone work items then have a due date, a status, an assignee and links, like any other work item.</p></div><div class="qa"><h3>Can an epic be a milestone in Jira?</h3><p>An epic can end at a milestone, but it is work, not a date. Its due date moves when its scope grows. Keep the epic for the work and add a milestone for the date it must meet.</p></div><div class="qa"><h3>Can I move a milestone by dragging it?</h3><p>Yes. On the Gantt chart of Prime Boards, drag a milestone along its strip and it moves at once. Sprints and releases can be dragged too. They ask you to confirm, because the new date is written to Jira.</p></div><div class="qa"><h3>How does tracking milestones in Jira work?</h3><p>Give each milestone a release or a due date, and check the work that leads to it. In Prime Boards, click a milestone on the Gantt chart: its work stays bright and the bars that end after the date stand out.</p></div></div></div></section><section aria-labelledby="cta-h"><div class="wrap"><div class="closing"><div><h2 id="cta-h">Try it on your Jira</h2><a class="btn btn-primary" href="https://marketplace.atlassian.com/search?query=Prime%20Boards&utm_source=site&utm_medium=referral&utm_content=milestones-bottom" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#logo"/></svg>Try Prime Boards free on Atlassian Marketplace</a><ul class="trust"><li><span class="vt c-g"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Free trial</li><li><span class="vt c-o"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Any Jira Cloud plan</li><li><span class="vt c-p"><svg aria-hidden="true"><use href="#g-check"/></svg></span>No setup</li><li><span class="vt c-y"><svg aria-hidden="true"><use href="#g-check"/></svg></span>Built on Atlassian Forge, data stays in Atlassian</li></ul><p class="ask-p">Not a Jira admin? <a href="mailto:?subject=Please%20install%20Prime%20Boards%20for%20Jira&amp;body=Hi%2C%0A%0ACould%20you%20install%20Prime%20Boards%20for%20our%20Jira%3F%20It%20shows%20our%20work%20items%20as%20a%20Gantt%20chart%2C%20a%20dependency%20map%2C%20Scrum%20%26%20Kanban%20boards%2C%20a%20spreadsheet%2C%20a%20list%20and%20reports%2C%20all%20on%20one%20search%20across%20projects%2C%20on%20our%20current%20Jira%20plan.%0A%0AIt%20needs%20no%20setup%20and%20is%20built%20on%20Atlassian%20Forge%2C%20so%20our%20data%20stays%20in%20Atlassian.%0A%0AAtlassian%20Marketplace%3A%20https%3A//marketplace.atlassian.com/search%3Fquery%3DPrime%2520Boards%0A%0AThank%20you%21">Ask your admin to install it</a>.</p></div><div class="tiles" aria-hidden="true"><span class="c-o"><svg><use href="#g-board"/></svg></span><span class="c-g"><svg><use href="#g-gantt"/></svg></span><span class="c-p"><svg><use href="#g-tree"/></svg></span><span class="c-y"><svg><use href="#g-chart"/></svg></span><span class="c-v"><svg><use href="#g-table"/></svg></span><span class="c-c"><svg><use href="#g-list"/></svg></span><span class="c-r"><svg><use href="#g-pie"/></svg></span><span class="c-l"><svg><use href="#g-line"/></svg></span><span class="c-a"><svg><use href="#g-dash"/></svg></span></div></div></div></section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-grid">
+        <div>
+            <a class="brand" href="./"><svg aria-hidden="true"><use href="#logo"/></svg>Prime Boards <small>for Jira</small></a>
+            <p>&copy; 2026 VortexWeb Innovations. All rights reserved.</p>
+            <p>Jira, Jira Service Management and Atlassian are trademarks of Atlassian Pty Ltd. Prime Boards is an independent app on the Atlassian Marketplace and is not affiliated with or endorsed by Atlassian.</p>
+        </div>
+        <nav aria-labelledby="f-views">
+            <h2 id="f-views">Views and features</h2>
+            <ul><li><a href="jira-gantt-chart.html">Gantt chart in Jira</a></li><li><a href="jira-dependency-map.html">Dependency map in Jira</a></li><li><a href="jira-scrum-kanban-board-multiple-projects.html">Scrum &amp; Kanban boards</a></li><li><a href="jira-spreadsheet-excel.html">Spreadsheet &amp; Excel</a></li><li><a href="jira-list-view-hierarchy.html">List view &amp; hierarchy</a></li><li><a href="jira-reports-and-charts.html">Reports &amp; charts</a></li><li><a href="jira-swimlanes.html">Swimlanes on any field</a></li><li><a href="jira-board-show-subtasks.html">Sub-tasks on a board</a></li><li><a href="jira-service-management-kanban-board.html">Service management board</a></li><li><a href="jira-milestones.html" aria-current="page">Milestones</a></li><li><a href="jira-critical-path.html">Critical path</a></li><li><a href="jira-table-view.html">Table view</a></li><li><a href="jira-tree-view-issue-hierarchy.html">Tree view &amp; issue hierarchy</a></li><li><a href="jira-all-epics-view.html">All epics in one view</a></li><li><a href="jira-backlog-multiple-projects.html">Backlog across projects</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-plans">
+            <h2 id="f-plans">Plans and templates</h2>
+            <ul><li><a href="jira-view-templates.html">All view templates</a></li><li><a href="jira-roadmap-multiple-projects.html">Roadmap</a></li><li><a href="jira-portfolio-management-multiple-projects.html">Portfolio</a></li><li><a href="jira-timeline-multiple-projects.html">Portfolio timeline</a></li><li><a href="jira-release-management.html">Release plan</a></li><li><a href="jira-cross-project-releases.html">Release timeline</a></li><li><a href="jira-program-board-pi-planning.html">Program board</a></li><li><a href="jira-story-map.html">Story map</a></li><li><a href="jira-sprint-report-burndown-velocity.html">Sprint report</a></li><li><a href="jira-project-status-report.html">Health check</a></li><li><a href="jira-deadlines-overdue.html">Deadlines</a></li><li><a href="jira-blocked-issues.html">Blocker map</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-more">
+            <h2 id="f-more">More features and help</h2>
+            <ul><li><a href="jira-work-breakdown-structure-wbs.html">Work breakdown structure</a></li><li><a href="jira-bulk-edit.html">Bulk edit &amp; mass update</a></li><li><a href="jira-sum-story-points.html">Sum story points</a></li><li><a href="jira-epic-progress-report.html">Epic progress report</a></li><li><a href="jira-custom-reports-charts.html">Custom reports &amp; charts</a></li><li><a href="jira-export-to-excel.html">Export to Excel</a></li><li><a href="jira-export-to-pdf.html">Export to PDF</a></li><li><a href="open-prime-boards-in-jira.html">Where to open</a></li><li><a href="support.html">Support</a></li><li><a href="privacy_policy.html">Privacy</a></li><li><a href="terms_of_use.html">Terms</a></li><li><a href="mailto:vortext.web.innovations@gmail.com?subject=Prime%20Boards">vortext.web.innovations@gmail.com</a></li></ul>
+        </nav>
+    </div>
+</footer>
+
+<script>
+(function(){
+  // Left menu: the three-line button opens and closes it.
+  var root = document.documentElement, burger = document.querySelector('.burger'), side = document.getElementById('side');
+  if (burger && side) {
+    var wide = window.matchMedia('(min-width:1280px)');
+    var sync = function(){ burger.setAttribute('aria-expanded', root.classList.contains('side-open')); };
+    var close = function(){ root.classList.remove('side-open'); sync(); };
+    sync();
+    burger.addEventListener('click', function(){
+      var on = root.classList.toggle('side-open');
+      // On wide screens the choice is kept for the rest of the visit.
+      if (wide.matches) { try { sessionStorage.setItem('pb-side', on ? '1' : '0'); } catch (e) {} }
+      sync();
+    });
+    // On narrower screens the menu lies over the page: Escape or a click outside closes it.
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !wide.matches && root.classList.contains('side-open')) { close(); burger.focus(); }
+    });
+    document.addEventListener('click', function(e){
+      if (!wide.matches && root.classList.contains('side-open') && !side.contains(e.target) && !burger.contains(e.target)) close();
+    });
+    wide.addEventListener('change', function(){ if (!wide.matches) close(); });
+  }
+  // Pause the "one search, every view" animation while it is off screen.
+  var flow = document.getElementById('flow');
+  if (flow && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ flow.classList.toggle('paused', !en.isIntersecting); });
+    }).observe(flow);
+  }
+})();
+</script>
+<script>
+// Screenshots open full size in a slider (PhotoSwipe): click or Enter on a picture, then arrows, swipe or the keyboard.
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll('img.screenshot'));
+  if (!imgs.length) return;
+  var lb = null, loading = false, wanted = -1;
+  function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; document.body.appendChild(s); }
+  function boot(cb) {
+    if (lb) return cb();
+    if (loading) return;
+    loading = true;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'photo/photoswipe.css'; document.head.appendChild(css);
+    load('photo/umd/photoswipe.umd.min.js', function () {
+      load('photo/umd/photoswipe-lightbox.umd.min.js', function () {
+        lb = new PhotoSwipeLightbox({
+          pswpModule: PhotoSwipe, bgOpacity: .92, padding: {top: 56, bottom: 64, left: 16, right: 16}, wheelToZoom: true,
+          dataSource: imgs.map(function (img) {
+            return {src: img.getAttribute('data-full') || img.currentSrc || img.src, msrc: img.currentSrc || img.src,
+              width: +img.getAttribute('data-w') || img.naturalWidth, height: +img.getAttribute('data-h') || img.naturalHeight,
+              alt: img.alt, element: img};
+          })
+        });
+        lb.addFilter('thumbEl', function (thumb, data) { return data.element || thumb; });
+        lb.addFilter('placeholderSrc', function (src, slide) { return slide.data.msrc || src; });
+        lb.on('uiRegister', function () {
+          lb.pswp.ui.registerElement({name: 'cap', order: 9, isButton: false, appendTo: 'root', onInit: function (el, pswp) {
+            el.className = 'pswp-cap';
+            pswp.on('change', function () { el.textContent = pswp.currSlide.data.alt || ''; });
+          }});
+        });
+        lb.init();
+        cb();
+      });
+    });
+  }
+  function open(i) { wanted = i; boot(function () { lb.loadAndOpen(wanted); }); }
+  imgs.forEach(function (img, i) {
+    img.addEventListener('click', function (e) { e.preventDefault(); open(i); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  // Have the slider ready before the first click.
+  window.addEventListener('load', function () { setTimeout(function () { boot(function () {}); }, 1200); });
+})();
+</script>
+</body>
+</html>
